@@ -1,0 +1,306 @@
+/* Página dedicada de proyecto: misma identidad de plano, a pantalla completa para un solo proyecto */
+.pp-hero {
+  padding-block: calc(var(--header-h) + var(--space-7)) var(--space-8);
+}
+
+.pp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.pp-back {
+  margin-bottom: var(--space-6);
+}
+
+.pp-back i {
+  margin-right: 6px;
+}
+
+.pp-title {
+  margin-top: var(--space-2);
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  font-size: clamp(3.2rem, 2rem + 6vw, 7rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.pp-title:focus {
+  outline: none;
+}
+
+.pp-sub {
+  margin-top: var(--space-3);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+/* Cajetín con los datos del encargo */
+/* Rejilla con hueco de 1 px sobre fondo de línea: los separadores aguantan cualquier salto de fila */
+.pp-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px;
+  margin: var(--space-5) 0 0;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.pp-facts div {
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg);
+}
+
+.pp-facts dt {
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+
+.pp-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.pp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+/* Portada grande */
+.pp-cover {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pp-cover .lb-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 10px 10px 0 rgba(var(--accent-rgb), .16);
+}
+
+.pp-cover figcaption,
+.pp-shot figcaption {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+
+/* ── Memoria y bloques ── */
+.pp-memo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.pp-lead {
+  margin-top: var(--space-3);
+  font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.pp-materials {
+  padding: var(--space-5);
+}
+
+.pp-mat-title {
+  margin-bottom: var(--space-3);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.pp-block {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.pp-block-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.pp-block-n {
+  font-size: .8rem;
+  color: var(--accent);
+}
+
+.pp-block-title {
+  font-weight: 900;
+  font-variation-settings: "wdth" 75;
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.pp-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pp-feature {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.pp-feature i {
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+.pp-feature h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pp-feature p {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* Leyenda de arquitectura: servicio ─── papel */
+.pp-arch {
+  display: grid;
+  margin: 0;
+}
+
+.pp-arch div {
+  display: grid;
+  grid-template-columns: minmax(110px, 180px) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.pp-arch dt {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pp-arch dd {
+  margin: 0;
+}
+
+.pp-text {
+  max-width: 70ch;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+/* Galería: las capturas verticales (móvil) ocupan menos ancho */
+.pp-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.pp-shot {
+  grid-column: span 4;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pp-shot.is-tall {
+  grid-column: span 2;
+}
+
+.pp-shot .lb-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* ── Navegación entre proyectos ── */
+.pp-nav {
+  padding-block: var(--space-7);
+}
+
+.pp-nav-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.pp-nav-link {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform var(--dur-fast) ease;
+}
+
+.pp-nav-link:hover {
+  transform: translateY(-2px);
+}
+
+.pp-nav-link span {
+  font-size: .72rem;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pp-nav-link strong {
+  font-weight: 900;
+  font-variation-settings: "wdth" 75;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.pp-nav-link.is-next {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .pp-hero-grid,
+  .pp-memo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pp-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pp-shot,
+  .pp-shot.is-tall {
+    grid-column: span 2;
+  }
+
+  .pp-nav-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .pp-nav-all {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+}

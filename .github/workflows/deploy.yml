@@ -1,0 +1,54 @@
+# Publica la web en GitHub Pages cada vez que se sube algo a la rama main.
+# Activar una vez: Settings → Pages → Build and deployment → Source: GitHub Actions
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite publicar a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      # --ignore-scripts: la compilación no necesita scripts de instalación
+      - run: npm ci --ignore-scripts
+
+      - run: npm run build
+
+      # Comprobación: los archivos de protección de derechos deben ir en la web publicada
+      - name: Comprobar archivos de protección
+        run: |
+          for f in CNAME robots.txt ai.txt .well-known/tdmrep.json; do
+            test -f "dist/$f" || { echo "Falta dist/$f"; exit 1; }
+          done
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

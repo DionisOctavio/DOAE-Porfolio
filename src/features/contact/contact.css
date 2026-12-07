@@ -1,0 +1,104 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}
+
+.contact-copy {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.contact-title {
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  font-size: clamp(3rem, 1.8rem + 6vw, 6.5rem);
+  line-height: .88;
+  text-transform: uppercase;
+}
+
+.contact-lead {
+  max-width: 52ch;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.signature {
+  background: var(--surface);
+}
+
+.signature dl {
+  margin: 0;
+}
+
+.signature dl div {
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.signature dt {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+
+.signature dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.signature a {
+  text-decoration: none;
+}
+
+.signature a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Firma: rúbrica en cursiva condensada sobre línea */
+.sign {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-5);
+}
+
+.sign-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-variation-settings: "wdth" 70;
+  font-size: 2rem;
+  line-height: 1;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--text);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+.sign .mono {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}

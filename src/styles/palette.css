@@ -1,0 +1,128 @@
+/* ÚNICA fuente de verdad de los colores. Ningún otro CSS ni JS lleva hex sueltos
+   (el juego lee los suyos con getComputedStyle).
+   Identidad: plano técnico. Modo claro = papel de delineación · modo oscuro = blueprint.
+   Peso orientativo de cada paleta:
+     Claro  → #FFFFFF 60 % papel · #F1F5F9 25 % superficies · #2563EB 10 % trazo/acento · #0F172A 5 % tinta
+     Oscuro → #0F172A 60 % fondo · #1E293B 25 % superficies · #60A5FA 10 % trazo/acento · #F8FAFC 5 % tinta
+   Los componentes usan SOLO tokens semánticos (--bg, --surface, --line…), nunca las primitivas. */
+
+:root {
+  /* Primitivas: paleta clara */
+  --light-bg: #ffffff;
+  --light-surface: #f1f5f9;
+  --light-accent: #2563eb;
+  --light-accent-rgb: 37, 99, 235;
+  --light-text: #0f172a;
+  --light-text-rgb: 15, 23, 42;
+  --light-muted: #475569;
+  --light-border: #cbd5e1;
+  --light-accent-hover: #1d4ed8;
+
+  /* Primitivas: paleta oscura */
+  --dark-bg: #0f172a;
+  --dark-surface: #1e293b;
+  --dark-accent: #60a5fa;
+  --dark-accent-rgb: 96, 165, 250;
+  --dark-text: #f8fafc;
+  --dark-text-rgb: 248, 250, 252;
+  --dark-muted: #94a3b8;
+  --dark-border: #334155;
+  --dark-accent-hover: #93c5fd;
+
+  /* Fijos en ambos modos */
+  --white: #ffffff;
+  --black-rgb: 0, 0, 0;
+  /* Marca de revisión/obra (sello, «en obra», logros): ámbar de señalización */
+  --mark: #f59e0b;
+  --mark-rgb: 245, 158, 11;
+  --success: #16a34a;
+  --success-rgb: 22, 163, 74;
+
+  /* ── Juego «Conóceme» (pixel-art). Se leen desde JS ── */
+  --px-grass-1: #5fae4b;
+  --px-grass-2: #4f9a3e;
+  --px-grass-3: #77c25a;
+  --px-water-1: #3b82c4;
+  --px-water-2: #5aa0dc;
+  --px-sand: #e2c88f;
+  --px-road: #4b5563;
+  --px-road-line: #f3f4f6;
+  --px-curb: #9ca3af;
+  --px-tree-1: #2f7d32;
+  --px-tree-2: #43a047;
+  --px-trunk: #7c4a21;
+  --px-shadow: #1f2937;
+  --px-outline: #111827;
+  --px-window: #bfdbfe;
+  --px-window-lit: #fde68a;
+  --px-wall-1: #e5e7eb;
+  --px-wall-2: #fca5a5;
+  --px-wall-3: #fde68a;
+  --px-wall-4: #a7f3d0;
+  --px-wall-5: #c7d2fe;
+  --px-wall-6: #fbcfe8;
+  --px-roof-1: #b91c1c;
+  --px-roof-2: #1d4ed8;
+  --px-roof-3: #6d28d9;
+  --px-roof-4: #0f766e;
+  --px-roof-5: #92400e;
+  --px-roof-6: #374151;
+  --px-glass: #93c5fd;
+  --px-glass-dark: #1e40af;
+  --px-door: #78350f;
+  --px-sign: #f59e0b;
+  --px-white: #f9fafb;
+  --px-cursor: #fde047;
+  --px-cursor-bad: #ef4444;
+  --px-hud-bg: #111827;
+  --px-hud-text: #f9fafb;
+  --px-coffee: #a16207;
+  --px-code: #60a5fa;
+  --px-know: #a78bfa;
+  --px-rep: #f59e0b;
+}
+
+/* Tokens semánticos: modo claro (por defecto) = papel de delineación */
+:root,
+.theme-light {
+  --bg: var(--light-bg);
+  --surface: var(--light-surface);
+  --accent: var(--light-accent);
+  --accent-rgb: var(--light-accent-rgb);
+  --accent-hover: var(--light-accent-hover);
+  --on-accent: var(--white);
+  --text: var(--light-text);
+  --text-rgb: var(--light-text-rgb);
+  --muted: var(--light-muted);
+  --border: var(--light-border);
+  /* Trazo del plano: rejilla y cotas */
+  --line: rgba(var(--light-accent-rgb), .55);
+  --grid-minor: rgba(var(--light-accent-rgb), .06);
+  --grid-major: rgba(var(--light-accent-rgb), .12);
+  color-scheme: light;
+}
+
+/* Modo oscuro = blueprint (elegido con data-theme) y bandas oscuras dentro del papel (.theme-dark) */
+[data-theme="dark"],
+.theme-dark {
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --accent: var(--dark-accent);
+  --accent-rgb: var(--dark-accent-rgb);
+  --accent-hover: var(--dark-accent-hover);
+  --on-accent: var(--dark-bg);
+  --text: var(--dark-text);
+  --text-rgb: var(--dark-text-rgb);
+  --muted: var(--dark-muted);
+  --border: var(--dark-border);
+  --line: rgba(var(--dark-accent-rgb), .6);
+  --grid-minor: rgba(var(--dark-accent-rgb), .07);
+  --grid-major: rgba(var(--dark-accent-rgb), .14);
+  color-scheme: dark;
+}
+
+/* En modo oscuro, las bandas oscuras usan la superficie para seguir distinguiéndose */
+[data-theme="dark"] .theme-dark {
+  --bg: var(--dark-surface);
+  --surface: var(--dark-bg);
+}

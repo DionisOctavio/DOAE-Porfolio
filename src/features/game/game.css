@@ -1,0 +1,349 @@
+/* Pestaña «Conóceme»: el plano técnico se convierte en un city builder pixel art.
+   Colores del mundo en --px-* (palette.css); la interfaz usa los tokens semánticos. */
+.game-page {
+  position: relative;
+  padding-block: calc(var(--header-h) + var(--space-6)) var(--space-8);
+  color: var(--text);
+}
+
+.game-head {
+  max-width: 760px;
+  margin-bottom: var(--space-6);
+}
+
+.game-title {
+  margin: var(--space-2) 0 var(--space-3);
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: clamp(1.1rem, .8rem + 1.6vw, 1.9rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.game-lead {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.game-howto {
+  margin-top: var(--space-3);
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* ── HUD ── */
+.game-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  background: var(--px-outline);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.hud-res {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon val" "name rate";
+  align-items: center;
+  column-gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--px-hud-bg);
+  color: var(--px-hud-text);
+}
+
+.hud-res i {
+  grid-area: icon;
+  color: var(--c);
+}
+
+.hud-val {
+  grid-area: val;
+  font-family: var(--font-pixel);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.hud-name {
+  grid-area: name;
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  opacity: .75;
+}
+
+.hud-rate {
+  grid-area: rate;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  text-align: right;
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sin café: aviso en el HUD */
+.hud-res.is-low .hud-val {
+  color: var(--px-cursor-bad);
+}
+
+/* ── Mapa ── */
+.game-frame {
+  border: 2px solid var(--px-outline);
+  border-top: 0;
+  background: var(--px-grass-1);
+  line-height: 0;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+/* Construyendo: el arrastre sobre el mapa pinta en vez de desplazar la página */
+.game-canvas.is-building {
+  touch-action: none;
+}
+
+.game-canvas:focus-visible {
+  outline-offset: 4px;
+}
+
+.game-status {
+  min-height: 2.6em;
+  margin: var(--space-3) 0;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+/* ── Herramientas ── */
+.game-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tool-btn {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: 600 .78rem/1.2 var(--font-mono);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--text);
+  transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.tool-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--text);
+}
+
+.tool-btn[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--text);
+}
+
+/* El siguiente hito es la acción principal */
+.tool-next {
+  flex-basis: 100%;
+  justify-content: flex-start;
+  border-color: var(--mark);
+  background: rgba(var(--mark-rgb), .14);
+  box-shadow: 3px 3px 0 var(--mark);
+}
+
+.tool-next:hover {
+  box-shadow: 4px 4px 0 var(--mark);
+}
+
+.tool-next[aria-pressed="true"] {
+  background: var(--mark);
+  color: var(--light-text);
+  box-shadow: 1px 1px 0 var(--mark);
+}
+
+.tool-tag {
+  flex-basis: 100%;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: .55rem;
+  letter-spacing: 0;
+}
+
+.tool-next .tool-name {
+  font-size: .95rem;
+  margin-right: auto;
+}
+
+.cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost i {
+  color: var(--c, currentColor);
+}
+
+/* Coste que todavía no se puede pagar */
+.tool-btn.is-short .cost {
+  text-decoration: line-through;
+  opacity: .6;
+}
+
+.game-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--line);
+}
+
+/* ── Ficha y expediente ── */
+.game-side {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.game-card {
+  padding: var(--space-5);
+  min-height: 220px;
+}
+
+.game-card p + p,
+.game-card .link-arrow {
+  margin-top: var(--space-3);
+}
+
+.gc-new {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: 4px 8px;
+  background: var(--mark);
+  color: var(--light-text);
+  font-family: var(--font-pixel);
+  font-size: .55rem;
+}
+
+.gc-period {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.gc-title {
+  margin: var(--space-1) 0 var(--space-3);
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.game-card > p:not([class]) {
+  color: var(--muted);
+}
+
+.gc-final {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--line);
+}
+
+.gc-final .btn {
+  margin-top: var(--space-3);
+}
+
+.game-file {
+  padding: var(--space-4) var(--space-5);
+}
+
+.game-file-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.game-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.log-item {
+  display: flex;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  padding: var(--space-1) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font: 500 .85rem/1.3 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.log-item:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.log-item.is-locked {
+  color: var(--muted);
+  cursor: default;
+}
+
+.log-n {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .game-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-val {
+    font-size: .7rem;
+  }
+}

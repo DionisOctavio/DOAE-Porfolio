@@ -1,0 +1,70 @@
+# Cada vez que se sube algo a main, lleva esos cambios a todas las demás ramas.
+# - Si se fusiona sin conflictos: se sube a la rama. Quien trabaje en ella tendrá que hacer `git pull`
+#   (Git no le dejará subir nada hasta que lo haga, así nadie pisa el trabajo de otro).
+# - Si hay conflictos: la rama no se toca y se abre un aviso (issue) para que su autor/a los resuelva a mano.
+name: Actualizar ramas con main
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-branches
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # historial completo: hace falta para fusionar
+
+      - name: Fusionar main en cada rama
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          conflictos=""
+          for rama in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin); do
+            # main es el origen; HEAD y gh-pages no son ramas de trabajo
+            case "$rama" in main|HEAD|gh-pages) continue ;; esac
+
+            git checkout -q -B "$rama" "origin/$rama"
+            if git merge-base --is-ancestor origin/main HEAD; then
+              echo "✓ $rama ya estaba al día"
+            elif git merge --no-edit origin/main; then
+              git push origin "$rama"
+              echo "✓ $rama actualizada con main"
+            else
+              git merge --abort
+              conflictos="$conflictos $rama"
+              echo "✗ $rama tiene conflictos con main"
+            fi
+          done
+
+          # Un aviso por rama con conflictos (si ya hay uno abierto, no se repite)
+          for rama in $conflictos; do
+            titulo="La rama $rama tiene conflictos con main"
+            if [ -z "$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[].number')" ]; then
+              gh issue create --title "$titulo" --body "Se han subido cambios a \`main\` que no se pueden fusionar solos con \`$rama\`.
+
+          Para resolverlo, en tu ordenador:
+
+          \`\`\`bash
+          git checkout $rama
+          git pull
+          git merge origin/main   # resuelve los conflictos que marque Git
+          git push
+          \`\`\`
+
+          Cuando esté resuelto, cierra este aviso."
+            fi
+          done

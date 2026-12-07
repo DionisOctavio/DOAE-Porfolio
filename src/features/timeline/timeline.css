@@ -1,0 +1,184 @@
+.career-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .career-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}
+
+/* Línea vertical tipo cota que se rellena con el scroll (core/scroll.js → --p, .lit) */
+.timeline {
+  --p: 0;
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--space-7);
+  list-style: none;
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--line);
+  opacity: .5;
+}
+
+.timeline::after {
+  opacity: 1;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(var(--p));
+}
+
+.t-item {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-7);
+}
+
+.t-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Hito: cuadrado de replanteo que se rellena al alcanzarlo */
+.t-item::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: calc(-1 * var(--space-7) + 5px);
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  transform: rotate(45deg);
+  transition: background-color var(--dur) ease;
+}
+
+.t-item.lit::before {
+  background: var(--accent);
+}
+
+.t-item.is-now::before {
+  border-color: var(--mark);
+  background: var(--mark);
+}
+
+.t-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.t-kind {
+  color: var(--accent);
+}
+
+.t-period {
+  color: var(--muted);
+}
+
+.is-now .t-kind {
+  color: var(--mark);
+}
+
+.t-title {
+  font-weight: 900;
+  font-variation-settings: "wdth" 80;
+  font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem);
+}
+
+.t-place {
+  font-weight: 700;
+}
+
+.t-desc {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* Sobre mí */
+.about {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--surface);
+}
+
+@media (max-width: 920px) {
+  .about {
+    position: static;
+  }
+}
+
+.about-title {
+  font-weight: 900;
+  font-variation-settings: "wdth" 75;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.about p {
+  color: var(--muted);
+}
+
+.about strong {
+  color: var(--text);
+}
+
+.about-sub {
+  margin-top: var(--space-3);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+
+.specs {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.spec h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.spec h4 i {
+  width: 1.1em;
+  color: var(--accent);
+}
+
+.spec ul,
+.extra {
+  margin: 0;
+  padding-left: 1.6em;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.spec li::marker,
+.extra li::marker {
+  content: "▸ ";
+  color: var(--accent);
+}

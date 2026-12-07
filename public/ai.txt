@@ -1,0 +1,6 @@
+# © 2026 Dionis Octavio Álvarez Escorcia. Todos los derechos reservados.
+# No se autoriza el uso de ningún contenido de este sitio para entrenar, ajustar
+# o alimentar sistemas de inteligencia artificial ni para minería de textos y datos
+# (art. 4.3 de la Directiva (UE) 2019/790).
+User-Agent: *
+Disallow: /

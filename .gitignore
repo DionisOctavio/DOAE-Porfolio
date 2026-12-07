@@ -1,0 +1,16 @@
+# Dependencias y compilación
+node_modules/
+dist/
+
+# Obra sin proteger: NUNCA al repositorio (sería público y sin marca de agua)
+originales/
+# Archivos de trabajo pesados (GitHub rechaza archivos de más de 100 MB)
+Modelos/
+
+# Temporales de scripts y sistema
+scripts/.tmp-*/
+.DS_Store
+Thumbs.db
+*.log
+.env*
+.claude/settings.local.json

@@ -1,0 +1,56 @@
+# © 2026 Dionis Octavio Álvarez Escorcia. Todos los derechos reservados.
+# Prohibido el uso del contenido de este sitio para minería de textos y datos
+# y para entrenar sistemas de inteligencia artificial (art. 4.3 Directiva (UE) 2019/790).
+
+# Rastreadores de IA y de recopilación de datos para entrenamiento
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: FacebookBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: Omgili
+User-agent: Timpibot
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: PanguBot
+User-agent: Kangaroo Bot
+User-agent: img2dataset
+User-agent: Scrapy
+Disallow: /
+
+# Buscadores de imágenes: no indexan los archivos de imagen, vídeo ni modelos
+User-agent: Googlebot-Image
+User-agent: Bingbot-Image
+Disallow: /img/
+Disallow: /video/
+Disallow: /models/
+
+# Buscadores normales: pueden indexar la web, pero no los archivos de la obra
+User-agent: *
+Disallow: /img/
+Disallow: /video/
+Disallow: /models/
+Disallow: /audio/
+Allow: /
