@@ -15,6 +15,12 @@
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Apilado en tableta: el dibujo no ocupa todo el ancho (quedaría desproporcionado) */
+  .hero-drawing {
+    width: min(100%, 620px);
+    justify-self: center;
+  }
 }
 
 .hero-copy {
@@ -178,10 +184,17 @@
 .city .callout text {
   fill: var(--text);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: .03em;
   text-transform: uppercase;
+}
+
+/* En móvil el SVG se reduce casi a la mitad: rótulos más grandes en unidades del dibujo (~11 px reales) */
+@media (max-width: 640px) {
+  .city .callout text {
+    font-size: 19px;
+  }
 }
 
 /* Trazado progresivo al cargar: como si se dibujara el plano */
@@ -244,7 +257,7 @@
 
 .detail figcaption {
   font-family: var(--font-mono);
-  font-size: .72rem;
+  font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: .05em;
   padding: 2px 8px;
@@ -303,7 +316,7 @@
 .tb-cell dt,
 .tb-head {
   font-family: var(--font-mono);
-  font-size: .68rem;
+  font-size: .75rem;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -362,7 +375,7 @@
   gap: 2px var(--space-3);
   padding: var(--space-3) var(--space-5);
   font-family: var(--font-mono);
-  font-size: .7rem;
+  font-size: .75rem;
   text-transform: uppercase;
   color: var(--muted);
 }

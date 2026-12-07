@@ -145,7 +145,7 @@
 
 .about-sub {
   margin-top: var(--space-3);
-  font-size: .72rem;
+  font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--accent);

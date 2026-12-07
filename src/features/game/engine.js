@@ -349,20 +349,38 @@ export function startGame(root) {
     const r = canvas.getBoundingClientRect();
     return { x: Math.floor(((e.clientX - r.left) / r.width) * MW), y: Math.floor(((e.clientY - r.top) / r.height) * MH) };
   };
+  // Táctil con el mapa más ancho que la pantalla (móvil): el arrastre desplaza el mapa,
+  // así que se construye al levantar el dedo y solo si no se ha movido (un toque)
+  const mapBox = canvas.parentElement;
+  const tapMode = (e) => e.pointerType === 'touch' && mapBox.scrollWidth > mapBox.clientWidth + 1;
+  let tap = null;
   canvas.addEventListener('pointermove', (e) => {
     const t = tileOf(e);
     const moved = t.x !== cur.x || t.y !== cur.y;
     cur = { ...t, show: true };
     if (painting && moved && ['road', 'tree', 'bulldoze'].includes(tool)) apply(t.x, t.y, true);
   });
-  canvas.addEventListener('pointerleave', () => { cur.show = false; painting = false; });
+  canvas.addEventListener('pointerleave', () => { if (!tap) cur.show = false; painting = false; });
   canvas.addEventListener('pointerdown', (e) => {
     const t = tileOf(e);
     cur = { ...t, show: true };
+    if (tapMode(e)) {
+      tap = { x: e.clientX, y: e.clientY };
+      return;
+    }
     painting = ['road', 'tree', 'bulldoze'].includes(tool);
     if (painting) canvas.setPointerCapture(e.pointerId);
     apply(t.x, t.y);
   });
+  canvas.addEventListener('pointerup', (e) => {
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) {
+      const t = tileOf(e);
+      cur = { ...t, show: true };
+      apply(t.x, t.y);
+    }
+    tap = null;
+  });
+  canvas.addEventListener('pointercancel', () => (tap = null));
   addEventListener('pointerup', () => (painting = false));
 
   canvas.addEventListener('keydown', (e) => {

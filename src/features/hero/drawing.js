@@ -86,14 +86,19 @@ function crane(cx, cy, top, i) {
 function label(b, i) {
   const a = iso(b.x + b.w / 2, b.y + b.d / 2, b.h + (b.antenna ? 1.2 : 0));
   const top = [a[0], a[1] - b.lift];
-  const half = b.label.length * 3.7 + 4; // ancho aproximado del texto (monoespaciada de 11 px)
-  grow(a[0] - half, top[1] - 14);
-  grow(a[0] + half, top[1]);
+  // Ancho aproximado con el tamaño mayor (19 unidades en móvil, ver hero.css): así nunca se recorta
+  const w = b.label.length * 12.2 + 8;
+  // anchor: 'end' (el texto crece a la izquierda), 'start' (a la derecha) o centrado por defecto
+  const shift = { end: 8, start: -8 }[b.anchor] || 0;
+  const tx = top[0] + shift;
+  const [l, r] = b.anchor === 'end' ? [tx - w, tx] : b.anchor === 'start' ? [tx, tx + w] : [tx - w / 2, tx + w / 2];
+  grow(l, top[1] - 22);
+  grow(r, top[1]);
   return `
     <g class="callout" style="--i:${i + 2}">
       <circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="2.5"/>
       <line x1="${pt(a).replace(',', '" y1="')}" x2="${pt(top).replace(',', '" y2="')}"/>
-      <text x="${top[0].toFixed(1)}" y="${(top[1] - 6).toFixed(1)}" text-anchor="middle">${b.label}</text>
+      <text x="${tx.toFixed(1)}" y="${(top[1] - 6).toFixed(1)}" text-anchor="${b.anchor || 'middle'}">${b.label}</text>
     </g>`;
 }
 

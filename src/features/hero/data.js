@@ -20,9 +20,9 @@ export const CITY = [
   // De izquierda a derecha en orden cronológico; cada etapa más alta que la anterior.
   // lift: largo de la línea de referencia del rótulo (px)
   { x: 0, y: 4.5, w: 1.8, d: 1.8, h: 1.4, label: 'SMR · 2022', lift: 34 },
-  { x: 2.6, y: 2.9, w: 2, d: 2, h: 2.4, label: 'DAM · 2024', lift: 34 },
-  { x: 5.2, y: 1.2, w: 2, d: 2, h: 3.2, label: 'AWS · Cloud', lift: 26, antenna: true },
-  { x: 7.9, y: -1, w: 2.6, d: 2.6, h: 6, label: 'Hiberus · AECO · 2026', lift: 112, crane: true },
+  { x: 2.6, y: 2.9, w: 2, d: 2, h: 2.4, label: 'DAM · 2024', lift: 34, anchor: 'start' },
+  { x: 5.2, y: 1.2, w: 2, d: 2, h: 3.2, label: 'AWS · Cloud', lift: 52, antenna: true },
+  { x: 7.9, y: -1, w: 2.6, d: 2.6, h: 6, label: 'Hiberus · AECO · 2026', lift: 112, anchor: 'end', crane: true },
 ];
 
 // Cajetín del plano: [rótulo, valor]

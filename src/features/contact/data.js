@@ -15,7 +15,8 @@ export const ACTIONS = [
 ];
 
 export const DETAILS = [
-  ['Email', `<a href="mailto:${PROFILE.email}">${PROFILE.email}</a>`],
+  // <wbr> tras la @: en móvil el correo corta por ahí y no a mitad de palabra
+  ['Email', `<a href="mailto:${PROFILE.email}">${PROFILE.email.replace('@', '@<wbr>')}</a>`],
   ['Teléfono', `<a href="tel:+34${PROFILE.phone.replace(/\s/g, '')}">${PROFILE.phone.replace(/ /g, '&nbsp;')}</a>`],
   ['Base', PROFILE.location],
   ['Movilidad', PROFILE.license],

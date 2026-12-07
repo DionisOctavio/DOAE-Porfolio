@@ -63,14 +63,14 @@
   background: var(--bg);
   border: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: .72rem;
+  font-size: .75rem;
 }
 
 .pj-fig {
   display: flex;
   justify-content: space-between;
   gap: var(--space-3);
-  font-size: .72rem;
+  font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: .05em;
   color: var(--muted);
@@ -150,21 +150,22 @@
   flex-wrap: wrap;
   margin: var(--space-2) 0;
   border: 1px solid var(--line);
+  /* Bordes «colapsados»: cada celda pinta derecha e inferior y se desplaza 1 px; el contenedor recorta
+     los del borde exterior. Así los separadores aguantan cualquier salto de fila y no quedan huecos */
+  overflow: hidden;
 }
 
 .pj-block div {
   flex: 1 1 140px;
+  margin: 0 -1px -1px 0;
   padding: var(--space-2) var(--space-3);
   border-right: 1px solid var(--line);
-}
-
-.pj-block div:last-child {
-  border-right: none;
+  border-bottom: 1px solid var(--line);
 }
 
 .pj-block dt {
   font-family: var(--font-mono);
-  font-size: .66rem;
+  font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--accent);

@@ -39,6 +39,18 @@
 }
 
 /* ── HUD ── */
+/* El HUD depende del ancho del mapa, no de la pantalla (en tableta comparte fila con el expediente) */
+.game-main {
+  container-type: inline-size;
+}
+
+/* Cada recurso necesita ~170 px para nombre y ritmo: por debajo, 2 columnas */
+@container (max-width: 700px) {
+  .game-main .game-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .game-hud {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -75,7 +87,7 @@
 .hud-name {
   grid-area: name;
   font-family: var(--font-mono);
-  font-size: .65rem;
+  font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: .05em;
   opacity: .75;
@@ -84,7 +96,7 @@
 .hud-rate {
   grid-area: rate;
   font-family: var(--font-mono);
-  font-size: .7rem;
+  font-size: .75rem;
   text-align: right;
   color: var(--c);
   font-variant-numeric: tabular-nums;
@@ -117,6 +129,25 @@
 /* Construyendo: el arrastre sobre el mapa pinta en vez de desplazar la página */
 .game-canvas.is-building {
   touch-action: none;
+}
+
+/* Móvil: casillas de ~30 px para poder tocarlas con el dedo; el mapa se desplaza en horizontal.
+   Construyendo se sigue permitiendo desplazar (el toque coloca, el arrastre mueve el mapa) */
+@media (max-width: 760px) {
+  .game-frame {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .game-canvas {
+    width: 720px;
+    max-width: none;
+  }
+
+  .game-canvas.is-building {
+    touch-action: pan-x pan-y;
+  }
 }
 
 .game-canvas:focus-visible {
@@ -190,7 +221,7 @@
   flex-basis: 100%;
   font-family: var(--font-pixel);
   font-weight: 400;
-  font-size: .55rem;
+  font-size: .62rem;
   letter-spacing: 0;
 }
 
@@ -248,7 +279,7 @@
   background: var(--mark);
   color: var(--light-text);
   font-family: var(--font-pixel);
-  font-size: .55rem;
+  font-size: .62rem;
 }
 
 .gc-period {
@@ -339,11 +370,11 @@
 }
 
 @media (max-width: 560px) {
-  .game-hud {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hud-res {
+    padding: var(--space-2);
   }
 
   .hud-val {
-    font-size: .7rem;
+    font-size: .75rem;
   }
 }

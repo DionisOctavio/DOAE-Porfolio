@@ -21,7 +21,8 @@
 .contact-title {
   font-weight: 900;
   font-variation-settings: "wdth" 62;
-  font-size: clamp(3rem, 1.8rem + 6vw, 6.5rem);
+  /* Mínimo pensado para que «¿CONSTRUIMOS» quepa a 320 px */
+  font-size: clamp(2.25rem, 1rem + 8.5vw, 6.5rem);
   line-height: .88;
   text-transform: uppercase;
 }
@@ -55,7 +56,7 @@
 
 .signature dt {
   font-family: var(--font-mono);
-  font-size: .68rem;
+  font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--accent);
@@ -97,7 +98,7 @@
 }
 
 .sign .mono {
-  font-size: .7rem;
+  font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: .06em;
   color: var(--muted);
