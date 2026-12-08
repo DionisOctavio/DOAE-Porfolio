@@ -19,9 +19,14 @@ export const dialogHTML = () => `
         <p class="cd-place stamp"></p>
         <p class="cd-desc"></p>
         <ul class="tags cd-tech" aria-label="Tecnologías"></ul>
-        <a class="btn btn-sm cd-link" target="_blank" rel="noreferrer">
-          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>Ver publicación
-        </a>
+        <div class="cd-links">
+          <a class="btn btn-sm cd-web" target="_blank" rel="noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Ver web
+          </a>
+          <a class="btn btn-sm cd-link" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>Ver publicación
+          </a>
+        </div>
       </div>
     </div>
   </dialog>`;
@@ -31,6 +36,7 @@ export function initDialog(root) {
   const main = $('.cd-main img', dlg);
   const thumbs = $('.cd-thumbs', dlg);
   const link = $('.cd-link', dlg);
+  const web = $('.cd-web', dlg);
   let current = null;
 
   const showImage = (k) => {
@@ -60,6 +66,9 @@ export function initDialog(root) {
     $('.cd-tech', dlg).innerHTML = c.tech.map((t) => `<li class="tag">${t}</li>`).join('');
     link.hidden = !c.link;
     if (c.link) link.href = c.link;
+    web.hidden = !c.web;
+    if (c.web) web.href = c.web;
+    $('.cd-links', dlg).hidden = !c.link && !c.web;
     dlg.showModal();
   };
 

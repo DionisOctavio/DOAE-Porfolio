@@ -5,7 +5,7 @@ export const PROFILE = {
   role: 'Desarrollador Full-Stack',
   stackLine: '.NET · Vue.js · Java · AWS',
   location: 'Zaragoza, Aragón',
-  photo: { src: 'img/perfil.webp', w: 800, h: 800 },
+  photo: { src: 'img/perfil/perfil.webp', w: 800, h: 800 },
   github: 'https://github.com/DionisOctavio',
   linkedin: 'https://www.linkedin.com/in/dionis-octavio-%C3%A1lvarez-escorcia-a1041529a/',
   email: 'dionisoctavioalvarezescorcia@gmail.com',

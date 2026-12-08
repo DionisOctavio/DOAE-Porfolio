@@ -245,7 +245,9 @@
 }
 
 .cd-place[hidden],
-.cd-link[hidden] {
+.cd-link[hidden],
+.cd-web[hidden],
+.cd-links[hidden] {
   display: none;
 }
 
@@ -253,7 +255,9 @@
   color: var(--muted);
 }
 
-.cd-link {
-  justify-self: start;
+.cd-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin-top: var(--space-2);
 }

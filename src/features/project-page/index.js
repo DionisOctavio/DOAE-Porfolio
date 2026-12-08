@@ -29,7 +29,7 @@ function pageHTML(p, i) {
           <p class="sheet-label">Proyecto ${num(i)} de ${String(PROJECTS.length).padStart(2, '0')}</p>
           <h1 class="pp-title" tabindex="-1">${p.title}</h1>
           <p class="pp-sub">${p.subtitle}</p>
-          <dl class="pp-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+          ${facts.length ? `<dl class="pp-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
           ${p.links.length ? `<div class="pp-links">${p.links.map(link).join('')}</div>` : ''}
         </div>
         <figure class="pp-cover">
@@ -41,15 +41,12 @@ function pageHTML(p, i) {
 
     <div class="sheet pp-body">
       <div class="container">
-        <section class="pp-memo">
+        <section class="pp-memo${p.tech.length ? '' : ' is-solo'}">
           <div>
             <p class="sheet-label">Memoria del proyecto</p>
             <p class="pp-lead">${p.summary}</p>
           </div>
-          <aside class="pp-materials panel">
-            <h2 class="pp-mat-title mono">Materiales</h2>
-            ${tags(p.tech)}
-          </aside>
+          ${p.tech.length ? `<aside class="pp-materials panel"><h2 class="pp-mat-title mono">Materiales</h2>${tags(p.tech)}</aside>` : ''}
         </section>
         ${blocks.join('')}
       </div>

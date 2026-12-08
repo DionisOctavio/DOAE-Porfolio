@@ -155,7 +155,9 @@ City builder pixel art sobre `<canvas>` (24×16 casillas de 16 px, escalado con 
 Ningún agente puede eliminar ni debilitar estas medidas.
 
 **Flujo de imágenes**
-- Nunca se pone una imagen directamente en `public/img`. El maestro va en `originales/img/<nombre>.<jpg|png>` y `npm run protect` genera `public/img/<nombre>.webp` (lado largo ≤ 1500 px, WebP calidad 92, metadatos EXIF/XMP de autoría y reserva frente a IA/TDM).
+- Carpetas (iguales en `originales/img/` y `public/img/`, con el id de los datos):
+  `perfil/` · `proyectos/<id-del-proyecto>/` · `concursos/<id-del-concurso>/`. Nombres cortos y en minúsculas (`web.jpg`, `equipo.jpg`).
+- Nunca se pone una imagen directamente en `public/img`. El maestro va en `originales/img/<carpeta>/<nombre>.<jpg|png>` y `npm run protect` genera `public/img/<carpeta>/<nombre>.webp` (lado largo ≤ 1500 px, WebP calidad 92, metadatos EXIF/XMP de autoría y reserva frente a IA/TDM).
 - En el código, todas las rutas de imagen propias terminan en `.webp`.
 - `originales/` está en `.gitignore`. `public/img` **sí** se versiona (el CI no tiene los originales).
 - **Marca de agua: desactivada por decisión de la autoría** (`WATERMARK = ''` en `scripts/rights.mjs`). Para activarla, poner el texto y ejecutar `npm run protect`. Si se activa: pequeña, en la esquina, nunca grande ni centrada.

@@ -3,6 +3,11 @@ import { sheetHead, tags, img, extLink } from '../../shared/components.js';
 import { PROJECTS, coverOf } from '../../shared/data/projects.js';
 
 const link = (l) => extLink(l.href, `<i class="${l.icon}" aria-hidden="true"></i>${l.label}`, 'btn btn-sm');
+// Datos del encargo: solo los que existen; sin ninguno no se pinta el recuadro
+const block = (p) => {
+  const rows = [['Periodo', p.period], ['Encargo', p.role]].filter(([, v]) => v);
+  return rows.length ? `<dl class="pj-block">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
+};
 const num = (i) => `P-${String(i + 1).padStart(2, '0')}`;
 
 // Lado de imagen: solo la portada, como una figura del plano. El resto de imágenes vive en la página del proyecto.
@@ -23,12 +28,9 @@ const card = (p, i) => `
       <p class="pj-num mono">${num(i)}${p.status ? ` · ${p.status}` : ''}</p>
       <h3 class="pj-title"><a href="#proyecto/${p.id}">${p.title}</a></h3>
       <p class="pj-sub">${p.subtitle}</p>
-      <dl class="pj-block">
-        ${p.period ? `<div><dt>Periodo</dt><dd>${p.period}</dd></div>` : ''}
-        <div><dt>Encargo</dt><dd>${p.role}</dd></div>
-      </dl>
+      ${block(p)}
       <p class="pj-summary">${p.summary}</p>
-      ${tags(p.tech)}
+      ${p.tech.length ? tags(p.tech) : ''}
       <div class="pj-links">
         <a class="btn btn-primary btn-sm" href="#proyecto/${p.id}">Ver proyecto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         ${p.links.map(link).join('')}

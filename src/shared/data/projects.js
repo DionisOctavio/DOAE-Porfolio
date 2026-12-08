@@ -2,9 +2,62 @@
 // aparece como tarjeta en la lámina «Proyectos» y tiene su propia página en #proyecto/<id>.
 // images: todas con dimensiones reales (evitan saltos de maquetación); `cover` = índice de la portada (0 por defecto).
 // page: contenido propio de la página del proyecto (ver features/project-page/blocks.js para los tipos de bloque).
+// period, role, status, tech y links son opcionales: si están vacíos no se muestran.
+// Imágenes: maestros en originales/img/proyectos/<id>/ → npm run protect → img/proyectos/<id>/<nombre>.webp
 import { POSTS } from './links.js';
 
 export const PROJECTS = [
+  {
+    id: 'ppoc',
+    title: 'PPOC Assistant',
+    subtitle: 'Gestión para comunidades y voluntariado',
+    period: 'Jun 2023 – hoy',
+    role: '',
+    status: 'En producción',
+    summary:
+      'Aplicación web full stack para gestionar congregaciones y voluntariado: organiza usuarios, turnos, disponibilidad, asignaciones y planificaciones mensuales, con estadísticas, control de acceso por roles y herramientas administrativas.',
+    tech: ['React', 'TypeScript', 'Vite', 'Node.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Swagger/OpenAPI'],
+    images: [{ src: 'img/proyectos/ppoc/acceso.webp', w: 1500, h: 937, alt: 'Pantalla de acceso de PPOC Assistant' }],
+    links: [{ label: 'Ver web', href: 'https://ppocassistant.net/', icon: 'fa-solid fa-arrow-up-right-from-square' }],
+    page: {
+      blocks: [
+        {
+          type: 'text',
+          title: 'Qué resuelve',
+          text: 'Centraliza y simplifica la gestión diaria de congregaciones y sus equipos de voluntariado: personas, turnos y disponibilidad, asignaciones y planificación mensual, e información operativa, todo desde una única plataforma.',
+        },
+        {
+          type: 'text',
+          title: 'Evolución',
+          text: 'Primer prototipo en junio de 2023. La versión actual se estrenó en agosto de 2025 y sigue en mantenimiento continuo.',
+        },
+        {
+          type: 'features',
+          title: 'Funcionalidades',
+          items: [
+            { icon: 'fa-solid fa-people-group', title: 'Personas y turnos', text: 'Congregaciones, usuarios, voluntarios, turnos y disponibilidad.' },
+            { icon: 'fa-solid fa-calendar-days', title: 'Planificación', text: 'Coordinación de asignaciones y planificación mensual.' },
+            { icon: 'fa-solid fa-triangle-exclamation', title: 'Incidencias', text: 'Registro y seguimiento de incidencias.' },
+            { icon: 'fa-solid fa-chart-column', title: 'Estadísticas', text: 'Paneles, informes e histórico de voluntarios.' },
+            { icon: 'fa-solid fa-user-shield', title: 'Roles y permisos', text: 'Control de acceso por rol y por congregación.' },
+            { icon: 'fa-solid fa-clipboard-list', title: 'Administración', text: 'Revisión de solicitudes y consulta de actividad mediante auditoría.' },
+            { icon: 'fa-solid fa-file-lines', title: 'Comunicación y documentos', text: 'Comunicaciones y generación de documentos de planificación.' },
+          ],
+        },
+        {
+          type: 'arch',
+          title: 'Arquitectura',
+          items: [
+            ['Frontend', 'React, TypeScript y Vite'],
+            ['Backend', 'Node.js, NestJS y TypeScript'],
+            ['Persistencia', 'PostgreSQL con Prisma ORM y migraciones versionadas'],
+            ['API', 'REST documentada con Swagger/OpenAPI'],
+            ['Calidad', 'Validación de datos, autorización por roles, paginación y pruebas automatizadas'],
+          ],
+        },
+      ],
+    },
+  },
   {
     id: 'unnion',
     title: 'UNNION',
@@ -15,7 +68,7 @@ export const PROJECTS = [
     summary:
       'App móvil que conecta a personas voluntarias con organizaciones ambientales y de emergencias: geolocalización, inscripción a actividades, chat y certificación de horas. Un proyecto de impacto social donde reforcé liderazgo, comunicación y coordinación con entidades colaboradoras.',
     tech: ['React Native (Expo)', 'NestJS', 'TypeScript', 'PostgreSQL', 'DynamoDB', 'AWS RDS'],
-    images: [{ src: 'img/unnion-prototipo.webp', w: 1500, h: 841, alt: 'Prototipo de pantallas de la app UNNION' }],
+    images: [{ src: 'img/proyectos/unnion/prototipo.webp', w: 1500, h: 841, alt: 'Prototipo de pantallas de la app UNNION' }],
     links: [],
     page: {
       tone: 'dark',
@@ -42,19 +95,18 @@ export const PROJECTS = [
     id: 'outlaw-grub',
     title: 'Outlaw Grub',
     subtitle: 'Hamburguesería online · Champion Burger',
-    period: 'Jun 2024',
+    period: 'Jun 2025',
     role: 'Proyecto final de 1º DAM · en equipo',
     status: 'Terminado',
     summary:
       'Web de pedidos online con tienda pública, intranet para empleados y panel de administración. Arquitectura full stack desplegada en AWS: EC2 para la aplicación, RDS para la base de datos, S3 para las imágenes y Route 53 para el dominio.',
     tech: ['Java J2EE', 'HTML/CSS/JS', 'PostgreSQL', 'AWS EC2', 'RDS', 'S3', 'Route 53'],
     images: [
-      { src: 'img/web-outlaw-grub.webp', w: 1500, h: 748, alt: 'Página de inicio de la web de Outlaw Grub' },
-      { src: 'img/web-outlaw-grub-movil.webp', w: 700, h: 1500, alt: 'Outlaw Grub en el móvil' },
-      { src: 'img/outlaw-grub.webp', w: 1380, h: 1039, alt: 'Presentación del proyecto Outlaw Grub ante el tribunal' },
+      { src: 'img/proyectos/outlaw-grub/web.webp', w: 1500, h: 748, alt: 'Página de inicio de la web de Outlaw Grub' },
+      { src: 'img/proyectos/outlaw-grub/web-movil.webp', w: 700, h: 1500, alt: 'Outlaw Grub en el móvil' },
+      { src: 'img/proyectos/outlaw-grub/presentacion.webp', w: 1380, h: 1039, alt: 'Presentación del proyecto Outlaw Grub ante el tribunal' },
     ],
     links: [
-      { label: 'Ver web', href: 'https://outlawgrub.duckdns.org', icon: 'fa-solid fa-arrow-up-right-from-square' },
       { label: 'Publicación', href: POSTS.outlaw, icon: 'fa-brands fa-linkedin' },
     ],
     page: {
@@ -91,8 +143,8 @@ export const PROJECTS = [
     summary:
       'Migración de una tienda a un stack cloud-native: venta B2C, canal de mayoristas, mini CRM interno y asistente con IA.',
     tech: ['React', 'TypeScript', 'Vite', 'AWS Amplify', 'DynamoDB', 'Cognito'],
-    images: [{ src: 'img/protex-wear.webp', w: 1500, h: 818, alt: 'Página de inicio de la tienda Protex Wear' }],
-    links: [{ label: 'Ver web', href: 'https://dev.dw4alzwzez7pl.amplifyapp.com/', icon: 'fa-solid fa-arrow-up-right-from-square' }],
+    images: [{ src: 'img/proyectos/protex-wear/inicio.webp', w: 1500, h: 818, alt: 'Página de inicio de la tienda Protex Wear' }],
+    links: [],
     page: {
       blocks: [
         {

@@ -1,8 +1,30 @@
 // Concursos, hackathons y eventos (fuente: CV de 2026 + publicaciones).
-// place: puesto/resultado (se resalta); images: la primera es la portada.
+// place: puesto/resultado (se resalta); link: publicación de LinkedIn; web: web del proyecto;
+// images: la primera es la portada.
 import { POSTS } from './links.js';
 
 export const CONTESTS = [
+  {
+    id: 'aragon-skills',
+    title: 'Aragón Skills',
+    date: 'Abr 2027',
+    org: 'Campeonato autonómico de FP',
+    place: 'Próximamente',
+    desc: 'Participación prevista en Aragón Skills, el campeonato de formación profesional de Aragón.',
+    tech: ['Competición'],
+    images: [],
+  },
+  {
+    id: 'nasa-2026',
+    title: 'NASA Space Apps 2026',
+    date: 'Oct 2026',
+    org: 'EINA · Universidad de Zaragoza',
+    place: '6º puesto',
+    desc: 'Segunda participación en la NASA Space Apps Challenge de Zaragoza, esta vez en un equipo de seis.',
+    tech: ['Hackathon', 'Trabajo en equipo'],
+    web: 'http://apsis.solvrak.com/',
+    images: [{ src: 'img/concursos/nasa-2026/equipo.webp', w: 896, h: 504, alt: 'Equipo en la NASA Space Apps Challenge Zaragoza 2026' }],
+  },
   {
     id: 'the-wave-2026',
     title: 'The Wave · Hackathon',
@@ -10,27 +32,19 @@ export const CONTESTS = [
     org: 'Congreso tech · Zaragoza',
     desc: 'Hackathon del congreso The Wave. Un año antes había ido como asistente con un objetivo claro: volver para competir.',
     tech: ['Hackathon', 'Networking'],
-    images: [],
-  },
-  {
-    id: 'talent-arena',
-    title: 'Talent Arena · MWC',
-    date: 'Mar 2026',
-    org: 'Barcelona',
-    desc: 'Talent Arena del Mobile World Congress: charla con Midudev y descubrimiento del Open Gateway Hackathon.',
-    tech: ['Tendencias mobile', 'Networking'],
-    images: [{ src: 'img/talent-arena.webp', w: 1500, h: 842, alt: 'Talent Arena en el MWC' }],
+    images: [{ src: 'img/concursos/the-wave-2026/equipo.webp', w: 1500, h: 1125, alt: 'En el hackathon The Wave 2026' }],
   },
   {
     id: 'innovafest',
     title: 'Innovafest Aragón',
     date: 'Nov 2025',
     org: 'ITA · concurso de ideas',
+    place: 'Semifinalista',
     desc: 'Ideación y defensa ante jurado de UNARA, una app sencilla, económica y 100 % aragonesa para acercar el ayuntamiento al bolsillo de cada vecino.',
     tech: ['Ideación', 'Pitching', 'Modelo de negocio'],
     images: [
-      { src: 'img/innovafest.webp', w: 1500, h: 844, alt: 'Innovafest Aragón' },
-      { src: 'img/innovafest-prototipo.webp', w: 1500, h: 838, alt: 'Prototipo de la app UNARA presentada en Innovafest' },
+      { src: 'img/concursos/innovafest/equipo.webp', w: 1500, h: 844, alt: 'Innovafest Aragón' },
+      { src: 'img/concursos/innovafest/prototipo.webp', w: 1500, h: 838, alt: 'Prototipo de la app UNARA presentada en Innovafest' },
     ],
   },
   {
@@ -43,21 +57,30 @@ export const CONTESTS = [
     tech: ['AWS Operations', 'Chaos Engineering', 'Resiliencia'],
     link: POSTS.gameday,
     images: [
-      { src: 'img/primera-fase-aws-gameday.webp', w: 800, h: 449, alt: 'Primera fase del AWS GameDay' },
-      { src: 'img/segunda-fase-aws-gameday.webp', w: 800, h: 449, alt: 'Segunda fase del AWS GameDay' },
+      { src: 'img/concursos/gameday/primera-fase.webp', w: 800, h: 449, alt: 'Primera fase del AWS GameDay' },
+      { src: 'img/concursos/gameday/segunda-fase.webp', w: 800, h: 449, alt: 'Segunda fase del AWS GameDay' },
     ],
   },
   {
+    id: 'visita-hiberus',
+    title: 'Visita técnica a Hiberus',
+    date: 'Networking',
+    org: 'Sede central',
+    desc: 'Visita a la sede de Hiberus para conocer su estructura y sus departamentos tecnológicos. Hoy trabajo allí.',
+    tech: ['Networking', 'Cultura corporativa'],
+    images: [{ src: 'img/concursos/visita-hiberus/visita.webp', w: 800, h: 522, alt: 'Visita a la sede de Hiberus' }],
+  },
+  {
     id: 'nasa',
-    title: 'NASA Space Apps',
+    title: 'NASA Space Apps 2025',
     date: 'Oct 2025',
     org: 'Zaragoza · hackathon mundial',
     desc: 'Monitor de clima espacial y tormentas solares a partir de datos abiertos de la NASA.',
     tech: ['Consumo de APIs', 'Web', 'Datos'],
     link: POSTS.nasa,
     images: [
-      { src: 'img/nasa-space-app.webp', w: 1223, h: 917, alt: 'Equipo en la NASA Space Apps Zaragoza' },
-      { src: 'img/nasa-space-app-web.webp', w: 1024, h: 493, alt: 'Web del monitor de clima espacial' },
+      { src: 'img/concursos/nasa/equipo.webp', w: 1223, h: 917, alt: 'Equipo en la NASA Space Apps Zaragoza' },
+      { src: 'img/concursos/nasa/web.webp', w: 1024, h: 493, alt: 'Web del monitor de clima espacial' },
     ],
   },
   {
@@ -70,8 +93,8 @@ export const CONTESTS = [
     tech: ['Full Stack Web', 'UX', 'Pitching'],
     link: POSTS.mobility,
     images: [
-      { src: 'img/movilidad-sostenible.webp', w: 1500, h: 844, alt: 'Equipo en el Hackathon de Movilidad Sostenible' },
-      { src: 'img/movilidad-sostenible-app.webp', w: 1500, h: 844, alt: 'Pantallas de la app ZarPool' },
+      { src: 'img/concursos/mobility/equipo.webp', w: 1500, h: 844, alt: 'Equipo en el Hackathon de Movilidad Sostenible' },
+      { src: 'img/concursos/mobility/app.webp', w: 1500, h: 844, alt: 'Pantallas de la app ZarPool' },
     ],
   },
   {
@@ -83,7 +106,19 @@ export const CONTESTS = [
     desc: '2º puesto en la fase regional de Aragón y Top 20 en la final nacional, con retos prácticos de infraestructura cloud.',
     tech: ['EC2', 'RDS', 'S3', 'Route 53', 'Cloud Security'],
     link: POSTS.awsJam,
-    images: [{ src: 'img/aws-jam-final.webp', w: 1500, h: 1125, alt: 'Final del AWS JAM' }],
+    images: [{ src: 'img/concursos/aws-jam/final.webp', w: 1500, h: 1125, alt: 'Final del AWS JAM' }],
+  },
+  {
+    id: 'kpmg',
+    title: 'Validación con KPMG',
+    date: 'May 2025',
+    org: 'Proyecto final de 1º',
+    desc: 'Sesión con KPMG para planificar y validar el proyecto final Outlaw Grub.',
+    tech: ['Agile Planning', 'Arquitectura'],
+    images: [
+      { src: 'img/concursos/kpmg/kpmg.webp', w: 1024, h: 768, alt: 'Sesión con KPMG' },
+      { src: 'img/concursos/kpmg/despedida-primero.webp', w: 1380, h: 1039, alt: 'Grupo de 1º de DAM al terminar el curso' },
+    ],
   },
   {
     id: 'training-days',
@@ -94,31 +129,10 @@ export const CONTESTS = [
     tech: ['Node.js', 'NestJS', 'HTML/CSS/JS'],
     link: POSTS.ntt,
     images: [
-      { src: 'img/h-gft.webp', w: 1090, h: 538, alt: 'Hackathon con GFT' },
-      { src: 'img/h-hiberus.webp', w: 1214, h: 914, alt: 'Hackathon con Hiberus' },
-      { src: 'img/h-dxc.webp', w: 1380, h: 1039, alt: 'Hackathon con DXC' },
-      { src: 'img/h-ntt-data.webp', w: 1380, h: 1039, alt: 'Hackathon con NTT Data' },
+      { src: 'img/concursos/training-days/gft.webp', w: 1090, h: 538, alt: 'Hackathon con GFT' },
+      { src: 'img/concursos/training-days/hiberus.webp', w: 1214, h: 914, alt: 'Hackathon con Hiberus' },
+      { src: 'img/concursos/training-days/dxc.webp', w: 1380, h: 1039, alt: 'Hackathon con DXC' },
+      { src: 'img/concursos/training-days/ntt-data.webp', w: 1380, h: 1039, alt: 'Hackathon con NTT Data' },
     ],
-  },
-  {
-    id: 'kpmg',
-    title: 'Validación con KPMG',
-    date: 'May 2024',
-    org: 'Proyecto final de 1º',
-    desc: 'Sesión con KPMG para planificar y validar el proyecto final Outlaw Grub.',
-    tech: ['Agile Planning', 'Arquitectura'],
-    images: [
-      { src: 'img/h-kpmg.webp', w: 1024, h: 768, alt: 'Sesión con KPMG' },
-      { src: 'img/despedida-primero.webp', w: 1380, h: 1039, alt: 'Grupo de 1º de DAM al terminar el curso' },
-    ],
-  },
-  {
-    id: 'visita-hiberus',
-    title: 'Visita técnica a Hiberus',
-    date: 'Networking',
-    org: 'Sede central',
-    desc: 'Visita a la sede de Hiberus para conocer su estructura y sus departamentos tecnológicos. Hoy trabajo allí.',
-    tech: ['Networking', 'Cultura corporativa'],
-    images: [{ src: 'img/visita-hiberus.webp', w: 800, h: 522, alt: 'Visita a la sede de Hiberus' }],
   },
 ];

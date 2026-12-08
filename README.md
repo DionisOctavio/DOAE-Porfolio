@@ -41,9 +41,12 @@ Otros comandos:
 **Añadir un proyecto** (por ejemplo, uno personal): añade un objeto a `PROJECTS` en `src/shared/data/projects.js` con sus imágenes en `originales/img/` (ver abajo). Sale como tarjeta en «Proyectos» (solo con la portada, `cover`) y con su propia página en `#proyecto/<id>`. Para personalizar esa página usa el campo `page`: `tone: 'dark'` y una lista de `blocks` (`features`, `arch`, `text`).
 
 **Añadir una imagen**
-1. Copia el original a `originales/img/mi-foto.jpg` (esta carpeta no se sube a GitHub).
-2. Ejecuta `npm run protect` → genera `public/img/mi-foto.webp`.
-3. Úsala en el código como `img/mi-foto.webp`.
+1. Copia el original en su carpeta de `originales/img/` (no se sube a GitHub):
+   - `perfil/` — tu foto
+   - `proyectos/<id>/` — capturas de cada proyecto (el `id` de `projects.js`, p. ej. `proyectos/ppoc/`)
+   - `concursos/<id>/` — fotos de cada concurso (el `id` de `contests.js`)
+2. Ejecuta `npm run protect` → genera la misma ruta en `public/img/` como `.webp`.
+3. Úsala en el código, p. ej. `img/proyectos/ppoc/acceso.webp`, con su ancho y alto reales.
 4. Si la foto **no es tuya**, llámala `ref-mi-foto.jpg`: se publica tal cual, sin tus metadatos, y hay que citar su autoría.
 
 **Añadir un concurso**: añade un objeto a `CONTESTS` en `src/shared/data/contests.js`.
