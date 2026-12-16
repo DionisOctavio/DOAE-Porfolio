@@ -171,7 +171,9 @@
 }
 
 .site-label.is-now .sl-title {
-  box-shadow: inset 0 -3px 0 rgba(var(--mark-rgb), .55);
+  /* Subrayado tipográfico: sigue al texto aunque parta en dos líneas */
+  text-decoration: underline 3px rgba(var(--mark-rgb), .6);
+  text-underline-offset: 4px;
 }
 
 .site-label.is-next .sl-title {
@@ -204,19 +206,46 @@
   display: inline;
 }
 
-/* Leyenda (móvil): bajo la obra, en dos columnas y en orden cronológico */
+/* Leyenda (móvil): tabla bajo la obra, en el mismo orden que el edificio (la planta más alta arriba) */
 .is-legend .site-labels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-1) var(--space-4);
+  display: flex;
+  flex-direction: column-reverse;
+  border-top: 1px solid var(--line);
 }
 
 .is-legend .site-label {
+  display: grid;
+  grid-template-columns: 6.4rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 6px 0;
+  line-height: 1.3;
+  border-bottom: 1px solid var(--border);
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
 .is-legend .site-label:not(.on) {
   opacity: .35;
+}
+
+.is-legend .sl-year {
+  font-size: .72rem;
+}
+
+.is-legend .sl-title {
+  /* Ajustado al texto: el subrayado de la planta actual no ocupa toda la fila */
+  justify-self: start;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+/* Hay ancho de sobra: nombre completo */
+.is-legend .sl-long {
+  display: inline;
+}
+
+.is-legend .sl-short {
+  display: none;
 }
 
 /* Sin WebGL: la trayectoria queda como lista, de los cimientos a hoy */
