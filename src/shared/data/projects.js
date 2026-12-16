@@ -15,7 +15,7 @@ export const PROJECTS = [
     role: '',
     status: 'En producción',
     summary:
-      'Aplicación web full stack para gestionar congregaciones y voluntariado: organiza usuarios, turnos, disponibilidad, asignaciones y planificaciones mensuales, con estadísticas, control de acceso por roles y herramientas administrativas.',
+      'Aplicación web full stack para gestionar congregaciones y voluntariado. Organiza usuarios, turnos, disponibilidad, asignaciones y planificaciones mensuales, e incluye estadísticas, control de acceso por roles y herramientas administrativas.',
     tech: ['React', 'TypeScript', 'Vite', 'Node.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Swagger/OpenAPI'],
     images: [{ src: 'img/proyectos/ppoc/acceso.webp', w: 1500, h: 937, alt: 'Pantalla de acceso de PPOC Assistant' }],
     links: [{ label: 'Ver web', href: 'https://ppocassistant.net/', icon: 'fa-solid fa-arrow-up-right-from-square' }],
@@ -24,7 +24,7 @@ export const PROJECTS = [
         {
           type: 'text',
           title: 'Qué resuelve',
-          text: 'Centraliza y simplifica la gestión diaria de congregaciones y sus equipos de voluntariado: personas, turnos y disponibilidad, asignaciones y planificación mensual, e información operativa, todo desde una única plataforma.',
+          text: 'Centraliza y simplifica la gestión diaria de congregaciones y de sus equipos de voluntariado. Reúne en una única plataforma las personas, los turnos y la disponibilidad, las asignaciones, la planificación mensual y la información operativa.',
         },
         {
           type: 'text',
@@ -66,7 +66,7 @@ export const PROJECTS = [
     role: 'TFG final de DAM',
     status: 'Terminado',
     summary:
-      'App móvil que conecta a personas voluntarias con organizaciones ambientales y de emergencias: geolocalización, inscripción a actividades, chat y certificación de horas. Un proyecto de impacto social donde reforcé liderazgo, comunicación y coordinación con entidades colaboradoras.',
+      'App móvil que conecta a personas voluntarias con organizaciones ambientales y de emergencias. Permite encontrar actividades cercanas por geolocalización, inscribirse en ellas, hablar por chat con las entidades y certificar las horas de voluntariado. Es un proyecto de impacto social en el que reforcé el liderazgo, la comunicación y la coordinación con entidades colaboradoras.',
     tech: ['React Native (Expo)', 'NestJS', 'TypeScript', 'PostgreSQL', 'DynamoDB', 'AWS RDS'],
     images: [{ src: 'img/proyectos/unnion/prototipo.webp', w: 1500, h: 841, alt: 'Prototipo de pantallas de la app UNNION' }],
     links: [],
@@ -141,7 +141,7 @@ export const PROJECTS = [
     role: 'Migración cloud-native',
     status: 'En curso',
     summary:
-      'Migración de una tienda a un stack cloud-native: venta B2C, canal de mayoristas, mini CRM interno y asistente con IA.',
+      'Migración de una tienda a un stack cloud-native, con venta B2C, canal de mayoristas, mini CRM interno y asistente con IA.',
     tech: ['React', 'TypeScript', 'Vite', 'AWS Amplify', 'DynamoDB', 'Cognito'],
     images: [{ src: 'img/proyectos/protex-wear/inicio.webp', w: 1500, h: 818, alt: 'Página de inicio de la tienda Protex Wear' }],
     links: [],

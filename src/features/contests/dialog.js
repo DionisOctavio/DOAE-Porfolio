@@ -54,7 +54,7 @@ export function initDialog(root) {
     $('.cd-media', dlg).hidden = !c.images.length;
     thumbs.innerHTML =
       c.images.length > 1
-        ? c.images.map((im, k) => `<button type="button" data-k="${k}" aria-label="Ver foto ${k + 1}: ${im.alt}"><img src="${im.src}" alt="" width="${im.w}" height="${im.h}" loading="lazy"></button>`).join('')
+        ? c.images.map((im, k) => `<button type="button" data-k="${k}" aria-label="Ver la foto ${k + 1}, «${im.alt}»"><img src="${im.src}" alt="" width="${im.w}" height="${im.h}" loading="lazy"></button>`).join('')
         : '';
     if (c.images.length) showImage(0);
     $('.cd-meta', dlg).textContent = `${c.date} · ${c.org}`;

@@ -1,6 +1,6 @@
 # Portfolio — Octavio Álvarez
 
-Portfolio personal de **Dionis Octavio Álvarez Escorcia**, desarrollador Full-Stack en el sector AECO: trayectoria, proyectos, hackathons y stack, presentado como un plano técnico. Incluye «Conóceme», un city builder en pixel art que cuenta su historia.
+Portfolio personal de **Dionis Octavio Álvarez Escorcia**, desarrollador Full-Stack en el sector AECO: trayectoria, proyectos, hackathons y stack, presentado como un plano técnico. En la portada, una obra 3D (Three.js) levanta su trayectoria planta a planta.
 
 🌐 **https://octavioalvarez.es/**
 
@@ -26,15 +26,15 @@ Otros comandos:
 
 ## Cómo está hecho
 
-- **Vite** + JavaScript sin frameworks + CSS. Web 100 % estática.
-- Pestañas: el **portfolio** (láminas 00–06: Presentación, Ahora, Trayectoria, Proyectos, Concursos, Stack, Contacto) una **página por proyecto** (`#proyecto/<id>`) y **Conóceme** (`#conoceme`), un juego de gestión de recursos en canvas.
+- **Vite** + JavaScript sin frameworks + CSS. Web 100 % estática. **Three.js** solo para la obra 3D de la portada (carga diferida).
+- Pestañas: el **portfolio** (láminas 00–06: Presentación, Ahora, Trayectoria, Proyectos, Concursos, Stack, Contacto) y una **página por proyecto** (`#proyecto/<id>`).
 - Cada lámina es una carpeta en `src/features/` con su contenido en `data.js`; los datos compartidos están en `src/shared/data/`.
-- Modo papel (claro) y blueprint (oscuro). Todos los colores, incluidos los del pixel art (`--px-*`), están en `src/styles/palette.css`.
+- Modo papel (claro) y blueprint (oscuro). Todos los colores, incluidos los de la obra 3D, están en `src/styles/palette.css`.
 - Detalles técnicos completos en [AGENTS.md](AGENTS.md).
 
 ## Tareas habituales
 
-**Cambiar textos**: edita el `data.js` de la sección (`src/features/<sección>/data.js`). Datos y enlaces personales en `src/shared/data/links.js`; experiencia y formación en `src/shared/data/career.js` (también alimentan el juego).
+**Cambiar textos**: edita el `data.js` de la sección (`src/features/<sección>/data.js`). Datos y enlaces personales en `src/shared/data/links.js`; experiencia y formación en `src/shared/data/career.js` (también alimentan la obra 3D).
 
 **Actualizar el CV**: sustituye `public/Dionis-Octavio-CV.pdf` (mismo nombre).
 
@@ -53,7 +53,7 @@ Otros comandos:
 
 **Añadir un trabajo o estudio**: añade un objeto a `JOBS` o `STUDIES` en `src/shared/data/career.js`.
 
-**Añadir un edificio al juego**: un hito en `MILESTONES` y su aspecto en `LOOKS` (`src/features/game/data.js`); para la ciudad terminada, su posición en `FINISHED`.
+**Añadir una planta a la obra 3D**: añade un objeto a `FLOORS` en `src/features/hero/data.js` (antes de la planta `next`).
 
 ## Protección
 

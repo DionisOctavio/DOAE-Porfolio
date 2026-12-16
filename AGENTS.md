@@ -6,13 +6,13 @@ Documentación técnica del portfolio de **Dionis Octavio Álvarez Escorcia** pa
 
 Portfolio personal de desarrollador Full-Stack (hoy en Hiberus, sector **AECO**: arquitectura, ingeniería, construcción y operación), estático, publicado en **https://octavioalvarez.es/** (GitHub Pages). Contenido en español. Público principal: reclutadores. Identidad visual: **plano técnico** (papel en modo claro, blueprint en oscuro); cada sección es una «lámina» numerada.
 
-Tres pestañas (router por hash):
+Dos pestañas (router por hash):
 
 **`home` — el portfolio**, una página con láminas; la navegación usa anclas:
 
 | Lámina | Ancla | Contenido | Feature |
 |---|---|---|---|
-| 00 Presentación | `#inicio` | Nombre, rol, CTA, dibujo isométrico SVG de la «ciudad» de su carrera, foto, cajetín con mediciones | `features/hero/` |
+| 00 Presentación | `#inicio` | Nombre, rol, CTA, obra 3D (Three.js) con la trayectoria como edificio, foto, cajetín con mediciones | `features/hero/` |
 | 01 Ahora | `#ahora` | Puesto actual, fases AECO, cita (banda oscura) | `features/now/` |
 | 02 Trayectoria | `#trayectoria` | Línea temporal (trabajos, estudios, origen) + «Sobre mí» | `features/timeline/` |
 | 03 Proyectos | `#proyectos` | Tarjeta por proyecto: una sola portada + datos; enlaza a su página | `features/projects/` |
@@ -22,20 +22,20 @@ Tres pestañas (router por hash):
 
 **`proyecto` — página dedicada de cada proyecto** (`#proyecto/<id>`, `features/project-page/`). Ver §5.
 
-**`conoceme` — «Conóceme»** (`#conoceme`): city builder en pixel art (`features/game/`). Ver §5.
-
-Hashes antiguos `#skills`, `#timeline`, `#gallery`, `#eventos` y `#sobre-mi` redirigen a la lámina actual (`ALIASES` en `core/router.js`).
+Hashes antiguos `#skills`, `#timeline`, `#gallery`, `#eventos`, `#sobre-mi` y `#conoceme` (el juego retirado) redirigen a la lámina actual (`ALIASES` en `core/router.js`).
 
 ## 2. Stack y comandos
 
 - **Vite** + **JavaScript vanilla** (ES modules) + CSS plano importado desde JS. Sin framework, sin TypeScript, sin linters, sin tests.
+- **Three.js** (única dependencia de producción), solo para la obra 3D del héroe; se carga con `import()` en su propio chunk.
 - `sharp` solo en desarrollo, para `npm run protect`.
-- Externos enlazados en `index.html`: Google Fonts (*Archivo* con eje `wdth`, *IBM Plex Mono*, *Press Start 2P* para el juego) y Font Awesome 6.4 (CDN).
+- Externos enlazados en `index.html`: Google Fonts (*Archivo* con eje `wdth`, *IBM Plex Mono*) y Font Awesome 6.4 (CDN).
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
 npm run protect    # tras añadir o cambiar cualquier imagen en originales/
+npm run favicons   # tras cambiar public/favicon.svg
 npm run build      # obligatorio antes de subir si se tocan imports o config
 npm run preview
 ```
@@ -55,14 +55,13 @@ src/
     lightbox.js         # visor para img[data-lb]
     reveal.js           # aparición al hacer scroll (lista REVEAL) + vídeos .bg-video
     scroll.js           # cabecera .scrolled, sección activa en la nav, «Volver arriba», [data-progress], [data-print]
-    coords.js           # lectura X/Y del puntero en la cabecera (guiño CAD, solo puntero fino)
     protect.js          # bloquea clic derecho/arrastre sobre img/video/canvas/svg
   shared/
     dom.js              # $, $$, reduceMotion, isCalm, ease
     components.js       # sheetHead(), extLink(), list(), tags(), img()
     data/
       links.js          # PROFILE (datos personales, enlaces, CV) y POSTS de LinkedIn
-      career.js         # JOBS, STUDIES, EXTRA (fuente: CV) — usados en Ahora, Trayectoria y el juego
+      career.js         # JOBS, STUDIES, EXTRA (fuente: CV) — ORIGIN — usados en Ahora, Trayectoria y la obra 3D
       projects.js       # proyectos (aquí se añaden los proyectos personales)
       contests.js       # hackathons y retos
   features/<x>/         # index.js (mountX) · data.js (contenido) · plantillas/comportamiento · *.css
@@ -78,11 +77,11 @@ originales/             # MAESTROS de las imágenes — en .gitignore, nunca al 
 
 ## 4. Arquitectura y patrones
 
-**Arranque (`src/main.js`)**: 1) `mountX(root)` de cada lámina, `mountProjectPage(.project-page)` y `mountGame(.game-page)`; 2) después el core (`initTheme`, `initNav`, `initCoords`, `initLightbox`, `startRouter`, `initReveals`, `initScrollEffects`, `initProtection`). Toda feature se monta antes del core.
+**Arranque (`src/main.js`)**: 1) `mountX(root)` de cada lámina, y `mountProjectPage(.project-page)`; 2) después el core (`initTheme`, `initNav`, `initLightbox`, `startRouter`, `initReveals`, `initScrollEffects`, `initProtection`). Toda feature se monta antes del core.
 
 **Features**: cada `index.js` importa su CSS, asigna `root.innerHTML = plantilla()` y engancha el comportamiento. **Para cambiar contenido se tocan `data.js` / `shared/data/*`, nunca las plantillas.** Los datos que aparecen en varias secciones viven solo en `shared/data/`.
 
-**Router**: `TABS = ['home', 'proyecto', 'conoceme']`; hash `#pestaña` o `#pestaña/parámetro`, y `tabchange` lleva `{ tab, param }`. Restaura `document.title` en cada cambio (la pestaña puede cambiarlo). Un hash que no es pestaña pero sí un id de la página abre `home` y hace scroll a esa lámina (p. ej. `#proyecto-unnion`, la tarjeta). Para una pestaña nueva: añadirla a `TABS` y crear su `<div id="tab-x" class="view" hidden>`.
+**Router**: `TABS = ['home', 'proyecto']`; hash `#pestaña` o `#pestaña/parámetro`, y `tabchange` lleva `{ tab, param }`. Restaura `document.title` en cada cambio (la pestaña puede cambiarlo). Un hash que no es pestaña pero sí un id de la página abre `home` y hace scroll a esa lámina (p. ej. `#proyecto-unnion`, la tarjeta). Para una pestaña nueva: añadirla a `TABS` y crear su `<div id="tab-x" class="view" hidden>`.
 
 **Comunicación**: solo por el evento `tabchange`; nunca imports entre features.
 
@@ -116,14 +115,13 @@ originales/             # MAESTROS de las imágenes — en .gitignore, nunca al 
 - En la tarjeta de la lámina 03 solo se muestra la portada (`cover`, índice en `images`, por defecto 0); todas las imágenes se ven en la página.
 - Los textos de los bloques salen de datos reales del autor: no inventar funcionalidades ni cifras.
 
-### «Conóceme» (`features/game/`)
+### Obra 3D del héroe (`features/hero/site3d.js`)
 
-City builder pixel art sobre `<canvas>` (24×16 casillas de 16 px, escalado con `image-rendering: pixelated`).
-- `index.js` pinta la interfaz HTML (HUD, herramientas, ficha, expediente) y carga `engine.js` con `import()` solo al abrir la pestaña; pausa el bucle al salir o al ocultar la página.
-- `data.js`: recursos (café, conocimiento, código, reputación), `MILESTONES` (9 hitos en orden cronológico, cada uno con coste, producción, consumo y la ficha que desbloquea — los textos salen de `shared/data/`), `TOOLS` (carretera, cafetería, árbol, demoler), `LOOKS` (aspecto de cada edificio), mapa con el Ebro, `INITIAL` y `FINISHED` (ciudad completa para «Ver la ciudad terminada»).
-- `sprites.js`: todo el pixel art se dibuja por código con los colores `--px-*` de `palette.css` (sin imágenes).
-- Reglas: un edificio solo produce si toca una carretera (la casa siempre produce, para que no haya bloqueos); sin café los consumidores van al 30 %; sobre el río solo puentes; los hitos no se derriban.
-- Partida guardada en `localStorage` (`doae-conoceme-v1`). Accesible por teclado (flechas, Intro, Esc), estado en `role="status"`, botones reales para herramientas y fichas; con movimiento reducido no hay animaciones ni partículas.
+- Three.js con cámara ortográfica en axonometría: una grúa torre levanta el edificio de la trayectoria planta a planta, en orden cronológico (`FLOORS` en `hero/data.js`, construido desde `shared/data/career.js`). La última planta (`kind: 'next'`) queda suspendida del gancho: sigue en obra. `kind: 'now'` marca el puesto actual en ámbar.
+- `index.js` comprueba WebGL y carga `site3d.js` con `import()`; sin WebGL, los rótulos quedan como lista (`.no-3d`).
+- Los rótulos son una `<ol>` real (texto accesible) que se coloca sobre el canvas proyectando la esquina de cada planta. Si las plantas quedan muy juntas en pantalla pasan a una línea (`.is-compact`) y, en móvil, a una leyenda bajo la obra (`.is-legend`).
+- Colores: tokens de `palette.css` leídos con `getComputedStyle`; se recolorea al cambiar de tema.
+- El bucle solo corre con la obra en pantalla y la pestaña visible. Con movimiento reducido o `a11y-calm` se pinta directamente la obra terminada, sin balanceo ni botón «Repetir».
 
 ## 6. Accesibilidad
 
@@ -181,12 +179,13 @@ Ningún agente puede eliminar ni debilitar estas medidas.
 
 Identidad **«plano técnico AECO»**, elegida por el autor para alejarse de un portfolio genérico. Se revisa con las skills de `.agents/skills/` (UI/UX Pro Max y la lista de `web-design-guidelines/references/command.md`).
 
-- **Paletas** (peso orientativo): claro `#FFFFFF` 60 % · `#F1F5F9` 25 % · `#2563EB` 10 % · `#0F172A` 5 %; oscuro `#0F172A` 60 % · `#1E293B` 25 % · `#60A5FA` 10 % · `#F8FAFC` 5 %. Ámbar `--mark` solo como marca de obra (cursor, estado, «Conóceme»).
+- **Paletas** (peso orientativo): claro `#FFFFFF` 60 % · `#F1F5F9` 25 % · `#2563EB` 10 % · `#0F172A` 5 %; oscuro `#0F172A` 60 % · `#1E293B` 25 % · `#60A5FA` 10 % · `#F8FAFC` 5 %. Ámbar `--mark` solo como marca de obra (planta actual, estado, sellos de logros).
 - **Papel**: rejilla de fondo `.paper` (24 px / 120 px) con `--grid-minor`/`--grid-major`; láminas `.sheet` alternando con `.sheet-alt` y `.theme-dark`.
-- **Rotulación**: títulos *Archivo* 900 condensada (`wdth` 62–75) en mayúsculas; texto *Archivo*; cotas, etiquetas y fechas en *IBM Plex Mono*; *Press Start 2P* solo en el juego y su botón.
-- **Componentes**: `.panel` con marcas de corte en esquinas, `.dim` (línea de cota), radio 4 px, botones rotulados con sombra dura desplazada, numeración de lámina en contorno.
+- **Rotulación**: títulos *Archivo* 900 condensada (`wdth` 62–75) en mayúsculas; texto *Archivo*; cotas, etiquetas y fechas en *IBM Plex Mono*.
+- **Componentes**: `.panel` con marcas de corte en esquinas, `.dim` (línea de cota), radio 4 px, botones rotulados con trazo de 1 px y sin sombras desplazadas (tono formal), numeración de lámina en contorno.
 - **Espacios**: escala `--space-1…9`; contenedor 1180 px; rejillas siempre con `minmax(0, …)`.
 - **Movimiento**: 150–500 ms, solo `opacity`/`transform`/trazo SVG, nunca `transition: all`.
-- **Iconos**: Font Awesome, sin emojis. **Textos**: comillas «», `…`, espacios duros.
-- **Responsive** (revisado a 320, 360, 390, 600, 768, 1024, 1280 y 1440 px): menú desplegable ≤ 1080 px; héroe y láminas a una columna ≤ 960 px (el dibujo, máx. 620 px y centrado); tarjetas de proyecto apiladas ≤ 860 px; juego con el mapa a 720 px y scroll horizontal ≤ 760 px (en táctil, tocar construye y arrastrar desplaza); el HUD del juego usa *container query* sobre `.game-main`. `main` y el pie llevan `overflow-x: clip` como red de seguridad. Mínimos: zonas táctiles de 44 px y texto de 12 px (salvo la fuente pixel). Las palabras largas sin cortes (correo) llevan `<wbr>` o `overflow-wrap: anywhere`.
-- **Sin metatexto**: la web no explica su propio diseño ni da instrucciones obvias («por eso este portfolio es un plano», «pulsa para ver…», «diseñado a mano…»). Los textos hablan del autor y su trabajo; solo el juego lleva instrucciones de uso.
+- **Logo**: círculo y espiral áurea del autor (cuadrados en razón φ), en SVG con `currentColor` en la cabecera (`.logo-mark`, color `--accent`) y como favicon en `public/favicon.svg` (que no lee `palette.css` y lleva los dos acentos en hex; sin `--` en sus comentarios, que invalidan el XML). Safari e iOS usan `favicon-32.png` y `apple-touch-icon.png`, generados desde el SVG con `npm run favicons`. Cabecera y favicon comparten el mismo trazado: si cambia uno, cambiar el otro y regenerar los PNG. El PNG original está en `originales/marca/` (no se publica).
+- **Iconos**: Font Awesome, sin emojis. **Textos**: comillas «», `…`, espacios duros. Frases completas: **no** se parten con dos puntos («X: a, b y c»); se reescriben como oraciones (decisión de la autoría).
+- **Responsive** (revisado a 320, 360, 390, 600, 768, 1024, 1280 y 1440 px): menú desplegable ≤ 1080 px; héroe y láminas a una columna ≤ 960 px (el dibujo, máx. 620 px y centrado); tarjetas de proyecto apiladas ≤ 860 px; en la obra 3D los rótulos pasan a leyenda en pantallas estrechas. `main` y el pie llevan `overflow-x: clip` como red de seguridad. Mínimos: zonas táctiles de 44 px y texto de 12 px Las palabras largas sin cortes (correo) llevan `<wbr>` o `overflow-wrap: anywhere`.
+- **Sin metatexto**: la web no explica su propio diseño ni da instrucciones obvias («por eso este portfolio es un plano», «pulsa para ver…», «diseñado a mano…»). Los textos hablan del autor y su trabajo, en tono profesional.

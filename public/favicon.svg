@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 464 464" fill="none" stroke-width="30" stroke-linejoin="round">
+  <!-- Logo de Dionis Octavio Álvarez Escorcia: círculo y espiral áurea. © 2026, todos los derechos reservados.
+       El favicon no puede leer palette.css. Los dos azules son los acentos claro y oscuro de esa paleta. -->
+  <style>g{stroke:#2563eb}@media (prefers-color-scheme: dark){g{stroke:#60a5fa}}</style>
+  <g>
+    <circle cx="250" cy="250" r="213"/>
+    <path d="M323.5 449.92A114 114 0 0 1 209.5 335.92A70.46 70.46 0 0 1 279.96 265.46A43.54 43.54 0 0 1 323.5 309.01A26.91 26.91 0 0 1 296.59 335.92A16.63 16.63 0 0 1 279.96 319.28M279.96 265.46H462.44M323.5 309.01V449.92M209.5 335.92H323.5M279.96 265.46V335.92M279.96 309.01H323.5M296.59 309.01V335.92"/>
+  </g>
+</svg>

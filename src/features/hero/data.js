@@ -1,28 +1,34 @@
 // Presentación (lámina 00). Para cambiar textos, edita este archivo.
 import { PROFILE } from '../../shared/data/links.js';
+import { JOBS, STUDIES, ORIGIN } from '../../shared/data/career.js';
 
 export const HERO = {
-  hello: 'Hola, soy',
   role: `${PROFILE.role} · ${PROFILE.stackLine}`,
   lead:
-    'Construyo software para el sector de la construcción (AECO) en Hiberus. Antes monté redes, resolví incidencias en soporte y me curtí en hackathons y retos de AWS. Graduado en DAM y en obra permanente: sigo aprendiendo cada semana.',
+    'Desarrollo software para el sector AECO (arquitectura, ingeniería, construcción y operación) en Hiberus, con C# .NET y Vue.js. Técnico Superior en DAM, con experiencia previa en soporte técnico y resultados en hackathons y competiciones de AWS de ámbito nacional.',
 };
 
 export const CTAS = [
   { label: 'Ver proyectos', href: '#proyectos', cls: 'btn-primary', icon: 'fa-solid fa-arrow-down' },
-  { label: 'Conóceme', href: '#conoceme', cls: 'btn-play', icon: 'fa-solid fa-play', iconFirst: true },
+  { label: 'Trayectoria', href: '#trayectoria', icon: 'fa-solid fa-arrow-down' },
   { label: 'CV (PDF)', href: PROFILE.cv, icon: 'fa-solid fa-download', download: true },
 ];
 
-// Dibujo isométrico: cada edificio es una etapa. x/y en la planta, w/d huella, h altura (unidades de rejilla).
-// label: rótulo con línea de referencia; side: lado del rótulo.
-export const CITY = [
-  // De izquierda a derecha en orden cronológico; cada etapa más alta que la anterior.
-  // lift: largo de la línea de referencia del rótulo (px)
-  { x: 0, y: 4.5, w: 1.8, d: 1.8, h: 1.4, label: 'SMR · 2022', lift: 34 },
-  { x: 2.6, y: 2.9, w: 2, d: 2, h: 2.4, label: 'DAM · 2024', lift: 34, anchor: 'start' },
-  { x: 5.2, y: 1.2, w: 2, d: 2, h: 3.2, label: 'AWS · Cloud', lift: 52, antenna: true },
-  { x: 7.9, y: -1, w: 2.6, d: 2.6, h: 6, label: 'Hiberus · AECO · 2026', lift: 112, anchor: 'end', crane: true },
+// Obra 3D del héroe: un edificio que se levanta planta a planta, de los cimientos hacia arriba
+// (orden cronológico por fecha de fin). La grúa coloca cada planta; la última («next») queda suspendida: sigue en obra.
+// year y title se muestran en el rótulo; short es la versión para pantallas estrechas.
+const job = (id) => JOBS.find((j) => j.id === id);
+const study = (id) => STUDIES.find((s) => s.id === id);
+
+export const FLOORS = [
+  { kind: 'base', year: ORIGIN.period, title: 'Robótica · cimientos', short: 'Robótica' },
+  { year: study('smr').period, title: `${study('smr').short} · Sistemas y Redes`, short: study('smr').short },
+  { year: job('starglob').period.slice(-4), title: 'Soporte N1 · Embou', short: 'Embou N1' },
+  { year: '2025', title: 'Hackathons y retos AWS', short: 'AWS' },
+  // DAM va por su año de fin (2026): se termina después de Embou y AWS
+  { year: study('dam').period, title: `${study('dam').short} · Desarrollo Multiplataforma`, short: study('dam').short },
+  { kind: 'now', year: '2026', title: 'Full-Stack · Hiberus AECO', short: 'Hiberus' },
+  { kind: 'next', year: 'En obra', title: 'Siguiente planta', short: 'Siguiente' },
 ];
 
 // Cajetín del plano: [rótulo, valor]
@@ -32,7 +38,7 @@ export const TITLE_BLOCK = [
   ['Empresa', 'Hiberus · sector AECO'],
   ['Formación', 'DAM · SMR'],
   ['Base', PROFILE.location],
-  ['Estado', '<span class="state-dot" aria-hidden="true"></span>En obra · aprendiendo'],
+  ['Estado', '<span class="state-dot" aria-hidden="true"></span>En obra · formación continua'],
 ];
 
 // Mediciones (logros) en el cajetín

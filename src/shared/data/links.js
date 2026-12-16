@@ -1,4 +1,4 @@
-// Datos personales y enlaces: única fuente para todas las láminas y el juego.
+// Datos personales y enlaces: única fuente para todas las láminas.
 export const PROFILE = {
   name: 'Octavio Álvarez',
   fullName: 'Dionis Octavio Álvarez Escorcia',

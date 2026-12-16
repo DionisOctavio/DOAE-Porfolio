@@ -5,7 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Octavio Álvarez · Desarrollador Full-Stack .NET y Vue.js</title>
-    <meta name="description" content="Portfolio de Octavio Álvarez, desarrollador Full-Stack .NET y Vue.js en el sector AECO (Hiberus). Proyectos, hackathons, trayectoria y un city builder pixel-art para conocerle." />
+    <meta name="description" content="Portfolio de Octavio Álvarez, desarrollador Full-Stack .NET y Vue.js en el sector AECO (Hiberus). Trayectoria, proyectos, hackathons y stack técnico." />
+    <!-- Favicon: logo del autor. Los PNG se generan desde el SVG con npm run favicons -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
 
@@ -29,7 +33,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
@@ -42,11 +46,12 @@
     <header class="site-header">
         <div class="header-inner">
             <a class="logo" href="#inicio" translate="no" aria-label="Octavio Álvarez, inicio">
-                <span class="logo-mark" aria-hidden="true">OA</span>
-                <span class="logo-text">
-                    <span class="logo-name">Octavio Álvarez</span>
-                    <span class="logo-role">Full-Stack · .NET · Vue</span>
-                </span>
+                <!-- Logo del autor: círculo y espiral áurea (cuadrados en razón φ). Mismo dibujo que public/favicon.svg -->
+                <svg class="logo-mark" viewBox="21 21 458 458" fill="none" stroke="currentColor" stroke-width="24" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="250" cy="250" r="213" />
+                    <path d="M323.5 449.92A114 114 0 0 1 209.5 335.92A70.46 70.46 0 0 1 279.96 265.46A43.54 43.54 0 0 1 323.5 309.01A26.91 26.91 0 0 1 296.59 335.92A16.63 16.63 0 0 1 279.96 319.28M279.96 265.46H462.44M323.5 309.01V449.92M209.5 335.92H323.5M279.96 265.46V335.92M279.96 309.01H323.5M296.59 309.01V335.92" />
+                </svg>
+                Octavio Álvarez
             </a>
 
             <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
@@ -56,11 +61,9 @@
                 <a href="#concursos"><span class="nav-n" aria-hidden="true">04</span>Concursos</a>
                 <a href="#stack"><span class="nav-n" aria-hidden="true">05</span>Stack</a>
                 <a href="#contacto"><span class="nav-n" aria-hidden="true">06</span>Contacto</a>
-                <a class="nav-play" href="#conoceme" data-tab="conoceme"><i class="fa-solid fa-play" aria-hidden="true"></i>Conóceme</a>
             </nav>
 
             <div class="header-actions">
-                <span class="coords" aria-hidden="true">X <b class="cx">0000</b> Y <b class="cy">0000</b></span>
                 <button class="icon-btn theme-toggle" type="button" aria-label="Cambiar a modo blueprint">
                     <i class="fa-solid fa-moon" aria-hidden="true"></i>
                 </button>
@@ -86,11 +89,6 @@
         <!-- Pestaña 2: página dedicada de cada proyecto (#proyecto/<id>), generada desde shared/data/projects.js -->
         <div id="tab-proyecto" class="view" hidden>
             <article class="project-page"></article>
-        </div>
-
-        <!-- Pestaña 3: «Conóceme», city builder pixel-art (se carga al abrirla) -->
-        <div id="tab-conoceme" class="view" hidden>
-            <section class="game-page" aria-labelledby="game-title"></section>
         </div>
     </main>
 

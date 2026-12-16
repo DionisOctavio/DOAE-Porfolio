@@ -1,22 +1,14 @@
-// Lámina 02 · Trayectoria. Experiencia y formación salen de shared/data/career.js;
+// Lámina 02 · Trayectoria. Experiencia, formación y origen salen de shared/data/career.js;
 // aquí van los textos propios de la lámina.
 
 export const ABOUT = [
-  'Soy un apasionado de la tecnología, graduado en DAM y en formación constante. Empecé con cursos de robótica en secundaria, pasé por Sistemas y Redes y ahí confirmé que lo mío era <strong>crear</strong>.',
-  'Busco crecer profesionalmente mientras complemento mi perfil con concursos y cursos especializados que fortalecen mis habilidades técnicas y personales.',
+  'Técnico Superior en Desarrollo de Aplicaciones Multiplataforma. Mi interés por la tecnología empezó entre 1.º y 3.º de la ESO, programando pequeños robots con Scratch en una extraescolar de robótica; tras formarme en Sistemas y Redes, confirmé que lo mío era <strong>crear software</strong>.',
+  'Compagino el trabajo con formación continua, concursos y cursos especializados que refuerzan tanto mis capacidades técnicas como las de trabajo en equipo.',
 ];
 
-// Hito anterior a la formación reglada (se muestra al final de la línea)
-export const ORIGIN = {
-  period: 'Secundaria',
-  title: 'Robótica y primeros pasos',
-  place: 'El origen',
-  summary: 'Cursos de robótica que me empujaron a estudiar tecnología en serio.',
-};
-
-// Especificaciones del autor (soft skills): [título, icono, puntos]
+// Competencias (soft skills): [título, icono, puntos]
 export const SPECS = [
-  ['Equipo', 'fa-solid fa-users', ['Coordinación bajo presión', 'Explicar lo técnico a quien no lo es', 'Mentoring a compañeros']],
-  ['Ejecución', 'fa-solid fa-bolt', ['MVP en plazos cortos', 'Calma en directo (Jams, demos)', 'Entregar producto que funciona']],
-  ['Mentalidad', 'fa-solid fa-brain', ['Aprendo rápido (AWS, serverless, .NET)', 'Impacto de negocio en cada decisión', 'Curiosidad y formación continua']],
+  ['Equipo', 'fa-solid fa-users', ['Coordinación bajo presión', 'Comunicación técnica con perfiles no técnicos', 'Apoyo y mentoría a compañeros']],
+  ['Ejecución', 'fa-solid fa-bolt', ['MVP en plazos cortos', 'Solvencia en demos y competiciones en directo', 'Foco en entregar producto que funciona']],
+  ['Mentalidad', 'fa-solid fa-brain', ['Aprendizaje rápido (AWS, serverless, .NET)', 'Visión de negocio en las decisiones técnicas', 'Curiosidad y formación continua']],
 ];

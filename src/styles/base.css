@@ -7,7 +7,6 @@
   --font-display: "Archivo", system-ui, sans-serif;
   --font-body: "Archivo", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  --font-pixel: "Press Start 2P", var(--font-mono);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -175,39 +174,22 @@ main,
 .logo {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
   gap: var(--space-3);
-  text-decoration: none;
+  min-height: 44px;
   flex-shrink: 0;
-}
-
-.logo-mark {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--text);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-variation-settings: "wdth" 75;
-  font-size: 1.1rem;
-  box-shadow: 3px 3px 0 var(--accent);
-}
-
-.logo-text {
-  display: grid;
-  line-height: 1.15;
-}
-
-.logo-name {
   font-weight: 800;
   font-variation-settings: "wdth" 85;
+  font-size: 1.05rem;
+  letter-spacing: -0.005em;
+  text-decoration: none;
 }
 
-.logo-role {
-  font-family: var(--font-mono);
-  font-size: .75rem;
-  color: var(--muted);
+/* Logo: círculo y espiral áurea (SVG en index.html), en el color de acento de cada tema */
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 .site-nav {
@@ -246,55 +228,10 @@ main,
   border-bottom-color: var(--accent);
 }
 
-/* El juego destaca: es la puerta a «conocerme» */
-.site-nav .nav-play {
-  margin-left: var(--space-3);
-  gap: var(--space-2);
-  padding-inline: var(--space-4);
-  border: 2px solid var(--text);
-  background: var(--mark);
-  color: var(--light-text);
-  font-family: var(--font-pixel);
-  font-size: .62rem;
-  font-weight: 400;
-  box-shadow: 3px 3px 0 var(--text);
-  transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
-}
-
-.site-nav .nav-play:hover {
-  color: var(--light-text);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--text);
-}
-
-.site-nav .nav-play[aria-current] {
-  border-bottom-color: var(--text);
-}
-
 .header-actions {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-}
-
-/* Coordenadas del cursor, como en un programa de CAD (core/coords.js) */
-.coords {
-  font-family: var(--font-mono);
-  font-size: .75rem;
-  color: var(--muted);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.coords b {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-@media (pointer: coarse), (max-width: 1240px) {
-  .coords {
-    display: none;
-  }
 }
 
 .icon-btn {
@@ -360,20 +297,9 @@ main,
     min-height: 48px;
     font-size: 1.05rem;
   }
-
-  .site-nav .nav-play {
-    margin: var(--space-3) 0 0;
-    justify-content: center;
-  }
 }
 
-@media (max-width: 420px) {
-  .logo-role {
-    display: none;
-  }
-}
-
-/* ───────── Botones: rotulados, con sombra dura de plantilla ───────── */
+/* ───────── Botones: rotulados, trazo limpio ───────── */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -381,30 +307,29 @@ main,
   gap: var(--space-2);
   min-height: 48px;
   padding: 0 var(--space-5);
-  border: 2px solid var(--text);
+  border: 1px solid var(--text);
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-mono);
   font-weight: 600;
-  font-size: .85rem;
-  letter-spacing: .04em;
+  font-size: .82rem;
+  letter-spacing: .05em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--text);
-  transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--text);
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--text);
+  transform: translateY(1px);
 }
 
 .btn-primary {
@@ -413,21 +338,16 @@ main,
   color: var(--on-accent);
 }
 
-.btn-play {
-  background: var(--mark);
-  color: var(--light-text);
-  font-family: var(--font-pixel);
-  font-size: .65rem;
-  letter-spacing: 0;
-  /* Press Start 2P no tiene «Ó» mayúscula: sin mayúsculas forzadas */
-  text-transform: none;
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
 }
 
 .btn-sm {
   min-height: 44px;
   padding: 0 var(--space-4);
-  font-size: .78rem;
-  box-shadow: 3px 3px 0 var(--text);
+  font-size: .76rem;
 }
 
 /* ───────── Láminas (secciones) ───────── */
@@ -657,7 +577,7 @@ main,
   right: max(var(--space-5), env(safe-area-inset-right));
   bottom: max(var(--space-5), env(safe-area-inset-bottom));
   z-index: 40;
-  box-shadow: 3px 3px 0 var(--text);
+  box-shadow: 0 2px 8px rgba(var(--black-rgb), .12);
 }
 
 /* Aparición al hacer scroll (core/reveal.js) */

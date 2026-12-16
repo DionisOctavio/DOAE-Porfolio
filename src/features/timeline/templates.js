@@ -1,6 +1,6 @@
 import { sheetHead, tags } from '../../shared/components.js';
-import { JOBS, STUDIES, EXTRA } from '../../shared/data/career.js';
-import { ABOUT, ORIGIN, SPECS } from './data.js';
+import { JOBS, STUDIES, EXTRA, ORIGIN } from '../../shared/data/career.js';
+import { ABOUT, SPECS } from './data.js';
 
 const entry = (e, kind) => `
   <li class="t-item reveal-item${e.current ? ' is-now' : ''}">
@@ -36,9 +36,9 @@ export const timelineHTML = () => `
       <aside class="about panel reveal-item" aria-labelledby="about-title">
         <h3 id="about-title" class="about-title">Sobre mí</h3>
         ${ABOUT.map((p) => `<p>${p}</p>`).join('')}
-        <p class="about-sub mono">Especificaciones del autor</p>
+        <p class="about-sub mono">Competencias</p>
         <div class="specs">${SPECS.map(spec).join('')}</div>
-        <p class="about-sub mono">Además</p>
+        <p class="about-sub mono">Otros datos</p>
         <ul class="extra">${EXTRA.map((x) => `<li>${x}</li>`).join('')}</ul>
       </aside>
     </div>

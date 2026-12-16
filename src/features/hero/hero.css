@@ -16,8 +16,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Apilado en tableta: el dibujo no ocupa todo el ancho (quedaría desproporcionado) */
-  .hero-drawing {
+  /* Apilado en tableta: la obra no ocupa todo el ancho (quedaría desproporcionada) */
+  .site {
     width: min(100%, 620px);
     justify-self: center;
   }
@@ -34,13 +34,6 @@
   gap: var(--space-2);
 }
 
-.hero-hello {
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, .9rem + .5vw, 1.25rem);
-  font-weight: 500;
-  color: var(--accent);
-}
-
 .hero-name {
   font-weight: 900;
   font-variation-settings: "wdth" 62;
@@ -49,23 +42,6 @@
   line-height: 1.02;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-}
-
-/* Cursor de CAD parpadeando tras el nombre */
-.caret {
-  display: inline-block;
-  width: .14em;
-  height: .72em;
-  margin-left: .06em;
-  background: var(--mark);
-  vertical-align: baseline;
-  animation: caret 1.1s steps(1) infinite;
-}
-
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
 }
 
 .hero-role {
@@ -93,151 +69,206 @@
   margin-top: var(--space-3);
 }
 
-/* ── Dibujo isométrico ── */
-.hero-drawing {
+/* ── Obra 3D (site3d.js): canvas + rótulos HTML proyectados encima ── */
+.site {
   position: relative;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
 }
 
-.city {
+.site-stage {
+  position: relative;
+  aspect-ratio: 1 / .92;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.site-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 100%;
 }
 
-.city .ground {
-  stroke: var(--grid-major);
-  stroke-width: 1;
+.site-labels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.city .face-t,
-.city .face-l,
-.city .face-r,
-.city .face-load,
-.city .win,
-.city .stroke,
-.city .thin {
-  stroke: var(--accent);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
+/* Hasta que la escena está lista, los rótulos no se ven (evita un parpadeo de la lista) */
+.site:not(.is-3d):not(.no-3d) .site-labels {
+  display: none;
 }
 
-.city .face-t {
-  fill: var(--bg);
+/* Rótulos sobre la obra: capa a tamaño de la figura; cada uno se coloca con transform desde site3d.js */
+.is-3d:not(.is-legend) .site-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-.city .face-l {
-  /* Caras opacas: un edificio tapa al de detrás en vez de transparentarse */
-  fill: color-mix(in srgb, var(--accent) 8%, var(--bg));
-}
-
-.city .face-r {
-  fill: color-mix(in srgb, var(--accent) 18%, var(--bg));
-}
-
-.city .win {
-  fill: rgba(var(--accent-rgb), .18);
-  stroke-width: .8;
-}
-
-.city .thin {
-  stroke-width: .8;
-}
-
-.city .cable {
-  stroke: var(--text);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-}
-
-.city .face-load {
-  fill: var(--mark);
-  stroke: var(--text);
-}
-
-.city .load {
-  animation: sway 4s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: top center;
-}
-
-@keyframes sway {
-  50% {
-    transform: translateY(6px);
-  }
-}
-
-.city .beacon {
-  fill: var(--mark);
-  animation: caret 1.6s steps(1) infinite;
-}
-
-.city .callout circle {
-  fill: var(--text);
-}
-
-.city .callout line {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1;
-}
-
-.city .callout text {
-  fill: var(--text);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-}
-
-/* En móvil el SVG se reduce casi a la mitad: rótulos más grandes en unidades del dibujo (~11 px reales) */
-@media (max-width: 640px) {
-  .city .callout text {
-    font-size: 19px;
-  }
-}
-
-/* Trazado progresivo al cargar: como si se dibujara el plano */
-.city .draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1.1s var(--ease-out) forwards;
-  animation-delay: calc(var(--i) * 120ms);
-}
-
-.city .callout {
+.is-3d:not(.is-legend) .site-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  line-height: 1.2;
   opacity: 0;
-  animation: fade .5s ease forwards;
-  animation-delay: calc(var(--i) * 120ms + 700ms);
+  transition: opacity var(--dur-slow) var(--ease-out);
+  will-change: transform;
 }
 
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+.is-3d .site-label.on {
+  opacity: 1;
 }
 
-@keyframes fade {
-  to {
-    opacity: 1;
-  }
+/* Línea de referencia hasta la esquina de la planta, con punto en el extremo */
+.is-3d:not(.is-legend) .site-label::after,
+.is-3d:not(.is-legend) .site-label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
 }
 
-@media (prefers-reduced-motion: reduce) {
+.is-3d:not(.is-legend) .site-label::after {
+  right: -18px;
+  width: 14px;
+  border-top: 1px solid var(--text);
+}
 
-  .city .draw,
-  .city .callout {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
+.is-3d:not(.is-legend) .site-label::before {
+  right: -20px;
+  width: 5px;
+  height: 5px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.sl-year {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sl-title {
+  font-weight: 700;
+  font-size: .88rem;
+}
+
+.sl-short {
+  display: none;
+}
+
+.site-label.is-now .sl-year {
+  color: var(--text);
+}
+
+.site-label.is-now .sl-title {
+  box-shadow: inset 0 -3px 0 rgba(var(--mark-rgb), .55);
+}
+
+.site-label.is-next .sl-title {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Plantas muy juntas en pantalla: una sola línea con el rótulo corto.
+   Misma especificidad que la regla de rótulos sobre la obra (+1) para poder ganarle */
+.is-3d.is-compact:not(.is-legend) .site-label {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.is-compact .sl-year {
+  font-size: .7rem;
+}
+
+.is-compact .sl-title {
+  font-size: .78rem;
+}
+
+.is-compact .sl-long {
+  display: none;
+}
+
+.is-compact .sl-short {
+  display: inline;
+}
+
+/* Leyenda (móvil): bajo la obra, en dos columnas y en orden cronológico */
+.is-legend .site-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-4);
+}
+
+.is-legend .site-label {
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.is-legend .site-label:not(.on) {
+  opacity: .35;
+}
+
+/* Sin WebGL: la trayectoria queda como lista, de los cimientos a hoy */
+.no-3d .site-stage {
+  aspect-ratio: auto;
+  padding: var(--space-5);
+}
+
+.no-3d .site-labels {
+  display: grid;
+  gap: var(--space-3);
+  padding-right: 140px;
+}
+
+.no-3d .site-label {
+  display: grid;
+}
+
+.site-replay {
+  /* Discreto, en la esquina libre del lienzo; solo aparece al terminar la obra */
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.site-replay:hover {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), .08);
+}
+
+.site-replay[hidden] {
+  display: none;
 }
 
 /* Detalle A: la foto como detalle ampliado del plano */
 .detail {
-  /* Arriba a la izquierda: el hueco libre del dibujo, sin tapar ningún edificio */
+  /* Abajo a la izquierda: el hueco libre bajo la columna de rótulos */
   position: absolute;
-  left: 0;
-  top: 0;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1;
   margin: 0;
   display: grid;
   justify-items: center;
@@ -265,19 +296,16 @@
   border: 1px solid var(--line);
 }
 
-/* Móvil: el dibujo es pequeño y no tiene hueco libre; la foto pasa a ir encima, en flujo */
+/* Móvil: la obra es pequeña; foto más reducida para no invadir los rótulos */
 @media (max-width: 640px) {
-  .hero-drawing {
-    display: flex;
-    flex-direction: column;
+  .detail-photo {
+    width: 64px;
+    height: 64px;
+    outline-offset: 3px;
   }
 
-  .detail {
-    position: static;
-    order: -1;
-    justify-self: start;
-    justify-items: start;
-    margin-bottom: var(--space-4);
+  .detail figcaption {
+    display: none;
   }
 }
 

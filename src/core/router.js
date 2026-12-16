@@ -1,12 +1,12 @@
 import { $, $$ } from '../shared/dom.js';
 
-// Pestañas: el portfolio (home, página única con láminas), la página de cada proyecto y el juego «Conóceme».
+// Pestañas: el portfolio (home, página única con láminas) y la página de cada proyecto.
 // Primera = por defecto. Formato del hash: #pestaña o #pestaña/parámetro (p. ej. #proyecto/unnion).
 // Un hash que no es pestaña pero sí un id de home → scroll a esa lámina.
-const TABS = ['home', 'proyecto', 'conoceme'];
+const TABS = ['home', 'proyecto'];
 
-// Hashes antiguos → lámina actual, para no romper enlaces ya compartidos
-const ALIASES = { skills: 'stack', timeline: 'trayectoria', gallery: 'concursos', eventos: 'concursos', 'sobre-mi': 'trayectoria' };
+// Hashes antiguos → lámina actual, para no romper enlaces ya compartidos («conoceme» era el juego retirado)
+const ALIASES = { skills: 'stack', timeline: 'trayectoria', gallery: 'concursos', eventos: 'concursos', 'sobre-mi': 'trayectoria', conoceme: 'trayectoria' };
 
 const BASE_TITLE = document.title;
 

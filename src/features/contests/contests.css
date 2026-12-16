@@ -18,13 +18,12 @@
   background: var(--bg);
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 0 0 var(--text);
-  transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition: transform var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
 .ct-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 5px 5px 0 var(--text);
+  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
 .ct-media {
@@ -93,7 +92,7 @@
   color: var(--muted);
 }
 
-/* Sello de resultado: tinta ámbar, ligeramente girado */
+/* Sello de resultado: tinta ámbar */
 .stamp {
   display: inline-block;
   padding: 4px 10px;
@@ -104,15 +103,13 @@
   font-weight: 600;
   letter-spacing: .06em;
   text-transform: uppercase;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  transform: rotate(-6deg);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
 }
 
 .ct-card .stamp {
   position: absolute;
   top: var(--space-3);
   right: var(--space-3);
-  box-shadow: 2px 2px 0 rgba(var(--black-rgb), .25);
 }
 
 /* Ficha */
@@ -120,11 +117,11 @@
   width: min(960px, 100% - 2 * var(--space-4));
   max-height: min(92vh, 940px);
   padding: 0;
-  border: 2px solid var(--text);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
-  box-shadow: 8px 8px 0 var(--accent);
+  box-shadow: 0 24px 60px rgba(var(--black-rgb), .25);
   overscroll-behavior: contain;
 }
 

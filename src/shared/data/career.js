@@ -1,4 +1,4 @@
-// Experiencia y formación (fuente: CV de 2026). Se usan en «Ahora», «Trayectoria» y en el juego.
+// Experiencia y formación (fuente: CV de 2026). Se usan en «Ahora», «Trayectoria» y en la obra 3D del héroe.
 
 export const JOBS = [
   {
@@ -40,8 +40,17 @@ export const STUDIES = [
     short: 'SMR',
     school: 'Colegio Montessori',
     period: '2022 – 2024',
-    summary: 'Hardware, sistemas operativos y redes: la base para entender el software desde dentro.',
+    summary: 'Formación en hardware, sistemas operativos y redes, que me dio la base para entender el software desde dentro.',
   },
 ];
 
-export const EXTRA = ['Curso: Servicios en la nube (Cloud) con AWS', 'Carnet de conducir tipo B'];
+export const EXTRA = ['Curso de servicios en la nube (Cloud) con AWS', 'Carnet de conducir tipo B'];
+
+// Hito anterior a la formación reglada: los cimientos (final de la línea en Trayectoria, base del edificio en el héroe)
+export const ORIGIN = {
+  period: '1.º – 3.º ESO',
+  title: 'Robótica y primeros pasos',
+  place: 'Actividad extraescolar',
+  summary: 'Programé pequeños robots con Scratch en una actividad extraescolar. Fue mi primer contacto con la programación y lo que me llevó a estudiar tecnología.',
+  tech: ['Scratch', 'Robótica'],
+};

@@ -3,7 +3,7 @@ export const AECO = {
   label: 'Ahora · Sector AECO',
   title: 'Software para levantar edificios',
   lead:
-    'Desde marzo de 2026 desarrollo en Hiberus software para todo el ciclo de vida de un edificio: arquitectura, ingeniería, construcción y operación.',
+    'Desde marzo de 2026 desarrollo en Hiberus software para todo el ciclo de vida de un edificio, desde la arquitectura y la ingeniería hasta la construcción y la operación.',
 };
 
 export const PHASES = [
@@ -14,5 +14,5 @@ export const PHASES = [
 ];
 
 export const WHY = {
-  text: 'Me encantan los juegos de gestión en los que construyes ciudades. Ahora escribo software para quienes las construyen de verdad.',
+  text: 'Desarrollo las herramientas con las que otros diseñan, calculan, construyen y mantienen edificios reales.',
 };

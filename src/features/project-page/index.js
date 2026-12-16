@@ -33,7 +33,7 @@ function pageHTML(p, i) {
           ${p.links.length ? `<div class="pp-links">${p.links.map(link).join('')}</div>` : ''}
         </div>
         <figure class="pp-cover">
-          <button class="lb-btn" type="button" data-lb="pp-cover-${p.id}" aria-label="Ampliar: ${c.alt}">${img(c, { eager: true })}</button>
+          <button class="lb-btn" type="button" data-lb="pp-cover-${p.id}" aria-label="Ampliar la imagen «${c.alt}»">${img(c, { eager: true })}</button>
           <figcaption class="mono">Fig. ${p.images.indexOf(c)} · ${c.alt}</figcaption>
         </figure>
       </div>

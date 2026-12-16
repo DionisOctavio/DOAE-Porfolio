@@ -44,7 +44,7 @@ export const gallery = (p, shots, n) => `
       ${shots
         .map(
           (im, i) => `<figure class="pp-shot${im.h > im.w ? ' is-tall' : ''}">
-            <button class="lb-btn" type="button" data-lb="pp-${p.id}" aria-label="Ampliar: ${im.alt}">${img(im)}</button>
+            <button class="lb-btn" type="button" data-lb="pp-${p.id}" aria-label="Ampliar la imagen «${im.alt}»">${img(im)}</button>
             <figcaption class="mono">Fig. ${p.images.indexOf(im)} · ${im.alt}</figcaption>
           </figure>`,
         )

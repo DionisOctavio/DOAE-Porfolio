@@ -7,7 +7,7 @@ import { initDialog, dialogHTML } from './dialog.js';
 const cover = (c) =>
   c.images.length
     ? img(c.images[0])
-    : '<span class="ct-empty" aria-hidden="true"><i class="fa-solid fa-flag-checkered"></i><span class="mono">Sin fotos (aún)</span></span>';
+    : '<span class="ct-empty" aria-hidden="true"><i class="fa-solid fa-flag-checkered"></i><span class="mono">Sin imágenes</span></span>';
 
 // data-i: índice en CONTESTS, para que la ficha lea los datos sin duplicarlos en atributos
 const card = (c, i) => `
@@ -31,7 +31,7 @@ export function mountContests(root) {
         num: '04',
         label: 'Concursos · Registro de hitos',
         title: 'Hackathons y retos',
-        lead: 'Donde aprendí a construir rápido, en equipo y con un jurado delante.',
+        lead: 'Competiciones en las que he trabajado en equipo, con plazos cortos y defensa ante jurado.',
       })}
       <ul class="contests">${CONTESTS.map(card).join('')}</ul>
     </div>`;
