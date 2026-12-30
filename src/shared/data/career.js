@@ -1,5 +1,6 @@
 // Experiencia y formación (fuente: CV de 2026). Se usan en «Ahora», «Trayectoria» y en la obra 3D del héroe.
 
+// JOBS va de lo más reciente a lo más antiguo; con `current: true` un puesto se marca como actual.
 export const JOBS = [
   {
     id: 'hiberus',
@@ -8,9 +9,18 @@ export const JOBS = [
     period: 'Mar 2026 – Dic 2026',
     sector: 'AECO · software para el sector de la construcción',
     summary:
-      'Desarrollo colaborativo en C# .NET y Telerik de funcionalidades y resolución de bugs para software del sector construcción. Integrado en equipos ágiles con SCRUM y participación activa en el ciclo de QA.',
-    tech: ['C#', '.NET', 'Vue.js', 'Telerik', 'SCRUM', 'QA'],
-    current: true,
+      'Participé en varios proyectos para el sector de la construcción, unos con Vue.js y otro con una aplicación en C# .NET y Telerik. Tuve desarrollos a mi cargo y trabajé en equipos ágiles con SCRUM.',
+    // Detalle del puesto (lámina «Ahora»). Sin nombres de clientes, por confidencialidad.
+    points: [
+      'Tres meses de prácticas de DAM y, desde junio, contrato en prácticas a jornada completa.',
+      'Desarrollo de funcionalidades, resolución de bugs y pruebas unitarias.',
+      'Participación en el ciclo de QA y en las reuniones diarias del equipo.',
+      'Gestión de tareas en Azure DevOps.',
+      'Redacción de documentación técnica y de entregables para cliente.',
+      'Trabajo con cifras y procesos propios de la construcción.',
+      'Uso de herramientas de IA como Claude y Copilot en el desarrollo.',
+    ],
+    tech: ['C#', '.NET', 'Vue.js', 'Telerik', 'Azure DevOps', 'Pruebas unitarias', 'SCRUM', 'QA'],
   },
   {
     id: 'starglob',
@@ -32,7 +42,7 @@ export const STUDIES = [
     school: 'Centro San Valero',
     period: '2024 – 2026',
     summary:
-      'Backend en Java J2EE con arquitectura en capas, interfaces web responsive, PostgreSQL y Oracle SQL con DAOs, Git/GitHub y despliegue de bases de datos en AWS RDS.',
+      'Backend en Java J2EE con arquitectura en capas, interfaces web responsive, PostgreSQL y Oracle SQL con DAOs, Git/GitHub y despliegue de bases de datos en AWS RDS. También un gestor de encuestas en SAP con base de datos HANA y una web de pedidos e inventario en PHP.',
   },
   {
     id: 'smr',

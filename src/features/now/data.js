@@ -1,9 +1,9 @@
-// Lámina 01 · Ahora: el trabajo actual en el sector AECO. El puesto sale de shared/data/career.js.
+// Lámina 01 · Ahora: búsqueda de empleo y último puesto, en el sector AECO. El puesto sale de shared/data/career.js.
 export const AECO = {
-  label: 'Ahora · Sector AECO',
-  title: 'Software para levantar edificios',
+  label: 'Ahora · Buscando trabajo',
+  title: 'Listo para el próximo proyecto',
   lead:
-    'Desde marzo de 2026 desarrollo en Hiberus software para todo el ciclo de vida de un edificio, desde la arquitectura y la ingeniería hasta la construcción y la operación.',
+    'Busco trabajo como desarrollador Full-Stack. Prefiero la modalidad híbrida o remota, y también valoro ofertas presenciales. Mi incorporación puede ser inmediata. Vengo de Hiberus, donde durante 2026 desarrollé software para el sector AECO, que abarca la arquitectura, la ingeniería, la construcción y la operación de edificios.',
 };
 
 export const PHASES = [
@@ -14,5 +14,5 @@ export const PHASES = [
 ];
 
 export const WHY = {
-  text: 'Desarrollo las herramientas con las que otros diseñan, calculan, construyen y mantienen edificios reales.',
+  text: 'He aprendido cómo se trabaja en proyectos reales, con clientes, plazos y un sector en el que cada cifra cuenta.',
 };

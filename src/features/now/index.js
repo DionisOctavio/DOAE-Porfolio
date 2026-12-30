@@ -1,9 +1,10 @@
 import './now.css';
-import { sheetHead, tags } from '../../shared/components.js';
+import { sheetHead, list, tags } from '../../shared/components.js';
 import { JOBS } from '../../shared/data/career.js';
 import { AECO, PHASES, WHY } from './data.js';
 
-const job = JOBS.find((j) => j.current);
+// Puesto actual o, si no hay, el más reciente
+const job = JOBS.find((j) => j.current) || JOBS[0];
 
 const phase = (p, i) => `
   <li class="phase reveal-item">
@@ -20,11 +21,12 @@ export function mountNow(root) {
       ${sheetHead({ id: 'ahora', num: '01', label: AECO.label, title: AECO.title, lead: AECO.lead })}
       <div class="now-grid">
         <article class="job-card panel reveal-item">
-          <p class="job-state"><span class="live-dot" aria-hidden="true"></span>Puesto actual · ${job.period}</p>
+          <p class="job-state">${job.current ? '<span class="live-dot" aria-hidden="true"></span>Puesto actual' : 'Último puesto'} · ${job.period}</p>
           <h3 class="job-role">${job.role}</h3>
           <p class="job-company mono">${job.company}</p>
           <p class="job-sector">${job.sector}</p>
           <p class="job-summary">${job.summary}</p>
+          ${job.points ? list(job.points, 'job-points') : ''}
           ${tags(job.tech)}
         </article>
 

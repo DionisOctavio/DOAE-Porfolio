@@ -4,7 +4,7 @@ Documentación técnica del portfolio de **Dionis Octavio Álvarez Escorcia** pa
 
 ## 1. Qué es
 
-Portfolio personal de desarrollador Full-Stack (hoy en Hiberus, sector **AECO**: arquitectura, ingeniería, construcción y operación), estático, publicado en **https://octavioalvarez.es/** (GitHub Pages). Contenido en español. Público principal: reclutadores. Identidad visual: **plano técnico** (papel en modo claro, blueprint en oscuro); cada sección es una «lámina» numerada.
+Portfolio personal de desarrollador Full-Stack (en búsqueda de empleo desde finales de 2026; último puesto en Hiberus, sector **AECO**: arquitectura, ingeniería, construcción y operación; los clientes no se nombran), estático, publicado en **https://octavioalvarez.es/** (GitHub Pages). Contenido en español. Público principal: reclutadores. Identidad visual: **plano técnico** (papel en modo claro, blueprint en oscuro); cada sección es una «lámina» numerada.
 
 Dos pestañas (router por hash):
 
@@ -13,7 +13,7 @@ Dos pestañas (router por hash):
 | Lámina | Ancla | Contenido | Feature |
 |---|---|---|---|
 | 00 Presentación | `#inicio` | Nombre, rol, CTA, obra 3D (Three.js) con la trayectoria como edificio, foto, cajetín con mediciones | `features/hero/` |
-| 01 Ahora | `#ahora` | Puesto actual, fases AECO, cita (banda oscura) | `features/now/` |
+| 01 Ahora | `#ahora` | Búsqueda de empleo, puesto actual o último, fases AECO, cita (banda oscura) | `features/now/` |
 | 02 Trayectoria | `#trayectoria` | Línea temporal (trabajos, estudios, origen) + «Sobre mí» | `features/timeline/` |
 | 03 Proyectos | `#proyectos` | Tarjeta por proyecto: una sola portada + datos; enlaza a su página | `features/projects/` |
 | 04 Concursos | `#concursos` | Hackathons y retos + ficha en `<dialog>` | `features/contests/` |
@@ -105,7 +105,7 @@ originales/             # MAESTROS de las imágenes — en .gitignore, nunca al 
 
 - **Modo papel/blueprint**: claro por defecto (o el del sistema); la elección se guarda en `localStorage`. Un script en `<head>` aplica el tema antes de pintar.
 - **Bandas oscuras** (`.theme-dark`) en Ahora y Contacto.
-- **CV**: `public/Dionis-Octavio-CV.pdf`, publicado tal cual por decisión del autor (contiene su dirección postal: no copiarla nunca al HTML).
+- **CV**: `public/Dionis-Octavio-CV.pdf`, publicado tal cual por decisión del autor (la dirección postal no se publica ni en el PDF ni en el HTML).
 
 ### Páginas de proyecto (`features/project-page/`)
 
@@ -117,7 +117,7 @@ originales/             # MAESTROS de las imágenes — en .gitignore, nunca al 
 
 ### Obra 3D del héroe (`features/hero/site3d.js`)
 
-- Three.js con cámara ortográfica en axonometría: una grúa torre levanta el edificio de la trayectoria planta a planta, en orden cronológico (`FLOORS` en `hero/data.js`, construido desde `shared/data/career.js`). La última planta (`kind: 'next'`) queda suspendida del gancho: sigue en obra. `kind: 'now'` marca el puesto actual en ámbar.
+- Three.js con cámara ortográfica en axonometría: una grúa torre levanta el edificio de la trayectoria planta a planta, en orden cronológico (`FLOORS` en `hero/data.js`, construido desde `shared/data/career.js`). La última planta (`kind: 'next'`) queda suspendida del gancho: es el próximo puesto. `kind: 'now'` marca el puesto actual en ámbar (ahora mismo no hay ninguno).
 - `index.js` comprueba WebGL y carga `site3d.js` con `import()`; sin WebGL, los rótulos quedan como lista (`.no-3d`).
 - Los rótulos son una `<ol>` real (texto accesible) que se coloca sobre el canvas proyectando la esquina de cada planta. Si las plantas quedan muy juntas en pantalla pasan a una línea (`.is-compact`) y, en móvil, a una leyenda bajo la obra (`.is-legend`).
 - Colores: tokens de `palette.css` leídos con `getComputedStyle`; se recolorea al cambiar de tema.

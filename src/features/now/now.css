@@ -60,8 +60,20 @@
   font-weight: 600;
 }
 
-.job-summary {
+.job-summary,
+.job-points {
   color: var(--muted);
+}
+
+.job-points {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.job-points li::marker {
+  color: var(--accent);
 }
 
 .phases {

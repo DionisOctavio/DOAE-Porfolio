@@ -24,7 +24,7 @@ export function mountStack(root) {
         num: '05',
         label: 'Stack · Leyenda de materiales',
         title: 'Con qué construyo',
-        lead: 'Lo que uso a diario en Hiberus y lo que he usado en proyectos, concursos y formación.',
+        lead: 'Lo que he usado en Hiberus y en mis proyectos, concursos y formación.',
       })}
       <div class="legends">${GROUPS.map(group).join('')}</div>
     </div>`;

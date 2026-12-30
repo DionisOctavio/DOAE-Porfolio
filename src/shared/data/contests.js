@@ -66,7 +66,7 @@ export const CONTESTS = [
     title: 'Visita técnica a Hiberus',
     date: 'Networking',
     org: 'Sede central',
-    desc: 'Visita a la sede de Hiberus para conocer su estructura y sus departamentos tecnológicos. Hoy trabajo allí.',
+    desc: 'Visita a la sede de Hiberus para conocer su estructura y sus departamentos tecnológicos. Gracias a ella decidí hacer allí mis prácticas y empezar mi carrera profesional.',
     tech: ['Networking', 'Cultura corporativa'],
     images: [{ src: 'img/concursos/visita-hiberus/visita.webp', w: 800, h: 522, alt: 'Visita a la sede de Hiberus' }],
   },

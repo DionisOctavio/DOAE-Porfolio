@@ -3,7 +3,7 @@
 
 export const ABOUT = [
   'Técnico Superior en Desarrollo de Aplicaciones Multiplataforma. Mi interés por la tecnología empezó entre 1.º y 3.º de la ESO, programando pequeños robots con Scratch en una extraescolar de robótica; tras formarme en Sistemas y Redes, confirmé que lo mío era <strong>crear software</strong>.',
-  'Compagino el trabajo con formación continua, concursos y cursos especializados que refuerzan tanto mis capacidades técnicas como las de trabajo en equipo.',
+  'Me sigo formando con concursos y cursos especializados que refuerzan tanto mis capacidades técnicas como las de trabajo en equipo.',
 ];
 
 // Competencias (soft skills): [título, icono, puntos]

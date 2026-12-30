@@ -31,7 +31,7 @@ export function mountContests(root) {
         num: '04',
         label: 'Concursos · Registro de hitos',
         title: 'Hackathons y retos',
-        lead: 'Competiciones en las que he trabajado en equipo, con plazos cortos y defensa ante jurado.',
+        lead: 'Competiciones en equipo, con plazos cortos y defensa ante jurado, y visitas a empresas que han marcado mi carrera.',
       })}
       <ul class="contests">${CONTESTS.map(card).join('')}</ul>
     </div>`;

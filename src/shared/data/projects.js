@@ -11,8 +11,8 @@ export const PROJECTS = [
     id: 'ppoc',
     title: 'PPOC Assistant',
     subtitle: 'Gestión para comunidades y voluntariado',
-    period: 'Jun 2023 – hoy',
-    role: '',
+    period: 'May 2023 – hoy',
+    role: 'Proyecto personal',
     status: 'En producción',
     summary:
       'Aplicación web full stack para gestionar congregaciones y voluntariado. Organiza usuarios, turnos, disponibilidad, asignaciones y planificaciones mensuales, e incluye estadísticas, control de acceso por roles y herramientas administrativas.',
@@ -29,7 +29,7 @@ export const PROJECTS = [
         {
           type: 'text',
           title: 'Evolución',
-          text: 'Primer prototipo en junio de 2023. La versión actual se estrenó en agosto de 2025 y sigue en mantenimiento continuo.',
+          text: 'Empezó en mayo de 2023 como un pequeño proyecto que me propuso un amigo y fue creciendo hasta convertirse en una plataforma interna. Hoy la usan más de diez personas desde varias ubicaciones, en ordenador y en móvil. La versión actual se estrenó en agosto de 2025 y sigue en mantenimiento continuo.',
         },
         {
           type: 'features',
@@ -37,6 +37,7 @@ export const PROJECTS = [
           items: [
             { icon: 'fa-solid fa-people-group', title: 'Personas y turnos', text: 'Congregaciones, usuarios, voluntarios, turnos y disponibilidad.' },
             { icon: 'fa-solid fa-calendar-days', title: 'Planificación', text: 'Coordinación de asignaciones y planificación mensual.' },
+            { icon: 'fa-solid fa-wand-magic-sparkles', title: 'Asignación automática', text: 'Un algoritmo reparte los turnos al instante a partir de parámetros.' },
             { icon: 'fa-solid fa-triangle-exclamation', title: 'Incidencias', text: 'Registro y seguimiento de incidencias.' },
             { icon: 'fa-solid fa-chart-column', title: 'Estadísticas', text: 'Paneles, informes e histórico de voluntarios.' },
             { icon: 'fa-solid fa-user-shield', title: 'Roles y permisos', text: 'Control de acceso por rol y por congregación.' },
@@ -67,9 +68,9 @@ export const PROJECTS = [
     status: 'Terminado',
     summary:
       'App móvil que conecta a personas voluntarias con organizaciones ambientales y de emergencias. Permite encontrar actividades cercanas por geolocalización, inscribirse en ellas, hablar por chat con las entidades y certificar las horas de voluntariado. Es un proyecto de impacto social en el que reforcé el liderazgo, la comunicación y la coordinación con entidades colaboradoras.',
-    tech: ['React Native (Expo)', 'NestJS', 'TypeScript', 'PostgreSQL', 'DynamoDB', 'AWS RDS'],
+    tech: ['React Native (Expo)', 'NestJS', 'TypeScript', 'PostgreSQL', 'DynamoDB', 'AWS RDS', 'Sockets'],
     images: [{ src: 'img/proyectos/unnion/prototipo.webp', w: 1500, h: 841, alt: 'Prototipo de pantallas de la app UNNION' }],
-    links: [],
+    links: [{ label: 'Ver web', href: 'https://unnion.es/', icon: 'fa-solid fa-arrow-up-right-from-square' }],
     page: {
       tone: 'dark',
       blocks: [
@@ -81,6 +82,16 @@ export const PROJECTS = [
             { icon: 'fa-solid fa-clipboard-check', title: 'Inscripción', text: 'Apúntate a las actividades de cada organización.' },
             { icon: 'fa-solid fa-comments', title: 'Chat', text: 'Comunicación directa entre voluntariado y entidades.' },
             { icon: 'fa-solid fa-certificate', title: 'Certificación de horas', text: 'Las horas de voluntariado quedan acreditadas.' },
+          ],
+        },
+        {
+          type: 'arch',
+          title: 'Mi papel',
+          items: [
+            ['Arquitectura', 'Elegí la arquitectura de la app y definí la forma de trabajo del equipo'],
+            ['Versiones', 'Controlé las versiones y los despliegues'],
+            ['Mensajería', 'Desarrollé el chat interno con sockets y dos bases de datos, PostgreSQL y DynamoDB, pensado para más de 100 usuarios con recursos de servidor limitados'],
+            ['Documentación', 'Redacté la documentación técnica de la memoria'],
           ],
         },
         {
@@ -96,7 +107,7 @@ export const PROJECTS = [
     title: 'Outlaw Grub',
     subtitle: 'Hamburguesería online · Champion Burger',
     period: 'Jun 2025',
-    role: 'Proyecto final de 1º DAM · en equipo',
+    role: 'Proyecto final de 1º DAM · coordinación de un equipo de 3',
     status: 'Terminado',
     summary:
       'Web de pedidos online con tienda pública, intranet para empleados y panel de administración. Arquitectura full stack desplegada en AWS: EC2 para la aplicación, RDS para la base de datos, S3 para las imágenes y Route 53 para el dominio.',
@@ -111,6 +122,11 @@ export const PROJECTS = [
     ],
     page: {
       blocks: [
+        {
+          type: 'text',
+          title: 'Mi papel',
+          text: 'Coordiné un equipo de tres personas. Un compañero se centraba en el backend y la base de datos, y otro en el frontend y las conexiones. Yo preparé la arquitectura inicial, organicé el trabajo para que todo se integrara y se subiera bien, y desarrollé partes del backend y del frontend.',
+        },
         {
           type: 'features',
           title: 'Tres aplicaciones en una',
